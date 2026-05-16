@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ Sưu Tập Siêu Xe - HyperDrive</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <header>
+        <h1>BỘ SƯU TẬP SIÊU XE</h1>
+        <span class="badge-price">Bản Giới Hạn Độc Bản</span>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">COLLECTION</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collectionNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="collection.html">Bộ Sưu Tập</a></li>
+                    <li class="nav-item"><a class="nav-link" href="maintenance.html">Bảo Dưỡng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-sm btn-info text-dark fw-bold rounded-pill px-3" href="3d.html"><i class="bi bi-unity me-1"></i> Phòng Xe 3D</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-main">
+        <div class="row g-4 scroll-area">
+            
+            <!-- Danh sách Xe (Bên trái) -->
+            <div class="col-md-9">
+                <!-- Tiêu đề phân khúc hiện tại đang lọc -->
+                <h4 class="mb-4 text-white" id="current-category-title"><i class="bi bi-grid-3x3-gap-fill text-accent me-2"></i> Tất Cả Siêu Xe</h4>
+                
+                <div class="row row-cols-1 row-cols-md-3 g-4" id="car-gallery">
+                    
+                    <!-- HYPERCARS (8 xe) -->
+                    <div class="col car-item" data-category="hypercars">
+                        <div class="card">
+                            <img src="https://hips.hearstapps.com/hmg-prod/images/02-ss300p-3i4-front-1567703461.jpg?crop=0.772xw:0.772xh;0.126xw,0.156xh" class="card-img-top" alt="Chiron">
+                            <div class="card-body">
+                                <h5 class="card-title">Bugatti Chiron Super Sport</h5>
+                                <p class="card-text text-muted small">Kỷ lục tốc độ thế giới, động cơ W16 1600 mã lực vô tiền khoáng hậu.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$3,900,000</span>
+                                    <a href="product.html?id=1" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="hypercars">
+                        <div class="card">
+                            <img src="https://hips.hearstapps.com/mtg-prod/65c3016f8cefc1000a01aa22/koenigsegg-jesko-absolut-hypercar-4.jpg?*&w=768&width=768&q=75&format=webp" class="card-img-top" alt="Jesko">
+                            <div class="card-body">
+                                <h5 class="card-title">Koenigsegg Jesko Absolut</h5>
+                                <p class="card-text text-muted small">Quái vật cơ khí Thụy Điển với mục tiêu phá vỡ rào cản 500km/h.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$3,000,000</span>
+                                    <a href="product.html?id=2" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="hypercars">
+                        <div class="card">
+                            <img src="https://hips.hearstapps.com/hmg-prod/images/pagani-huayra-bc-roadster-101-1564501503.jpg?crop=1xw:1xh;center,top" class="card-img-top" alt="Huayra">
+                            <div class="card-body">
+                                <h5 class="card-title">Pagani Huayra Roadster BC</h5>
+                                <p class="card-text text-muted small">Tác phẩm nghệ thuật phục hưng di động chế tác thủ công hoàn toàn từ Ý.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$3,500,000</span>
+                                    <a href="product.html?id=3" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="hypercars">
+                        <div class="card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/McLaren_Speedtail_Genf_2019_1Y7A5636.jpg/330px-McLaren_Speedtail_Genf_2019_1Y7A5636.jpg" class="card-img-top" alt="Speedtail">
+                            <div class="card-body">
+                                <h5 class="card-title">McLaren Speedtail</h5>
+                                <p class="card-text text-muted small">Hyper-GT có thiết kế giọt nước mượt mà và vị trí lái trung tâm độc đáo.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$2,250,000</span>
+                                    <a href="product.html?id=4" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="hypercars">
+                        <div class="card">
+                            <img src="https://hips.hearstapps.com/hmg-prod/images/2024-aston-martin-valkyrie-65b420df1e593.jpg?crop=1.00xw:0.846xh;0,0.0409xh&resize=2048:*" class="card-img-top" alt="Valkyrie">
+                            <div class="card-body">
+                                <h5 class="card-title">Aston Martin Valkyrie</h5>
+                                <p class="card-text text-muted small">Mang trải nghiệm và công nghệ đỉnh cao của xe đua F1 lên đường phố.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$3,200,000</span>
+                                    <a href="product.html?id=5" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="hypercars">
+                        <div class="card">
+                            <img src="https://dailymuabanxe.net/wp-content/uploads/2022/08/Rimac-Nevera.jpg" class="card-img-top" alt="Rimac">
+                            <div class="card-body">
+                                <h5 class="card-title">Rimac Nevera</h5>
+                                <p class="card-text text-muted small">Kỷ nguyên Hypercar điện đại diện cho gia tốc khủng khiếp nhất hành tinh.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$2,400,000</span>
+                                    <a href="product.html?id=6" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="hypercars">
+                        <div class="card">
+                            <img src="https://b3185117.smushcdn.com/3185117/wp-content/uploads/2023/09/230110_Ferrari-LaFerrari-15-820x586.jpg?lossy=1&strip=1&webp=1" class="card-img-top" alt="LaFerrari">
+                            <div class="card-body">
+                                <h5 class="card-title">Ferrari LaFerrari Aperta</h5>
+                                <p class="card-text text-muted small">Biểu tượng Hybrid kinh điển, giữ giá trị sưu tầm cao nhất của ngựa chồm.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$4,500,000</span>
+                                    <a href="product.html?id=7" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="hypercars">
+                        <div class="card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Mercedes-AMG_One_at_the_2022_Goodwood_Festival_of_Speed.jpg/330px-Mercedes-AMG_One_at_the_2022_Goodwood_Festival_of_Speed.jpg" class="card-img-top" alt="AMG One">
+                            <div class="card-body">
+                                <h5 class="card-title">Mercedes-AMG One</h5>
+                                <p class="card-text text-muted small">Sử dụng trực tiếp khối động cơ xe đua F1 của Lewis Hamilton.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$2,700,000</span>
+                                    <a href="product.html?id=8" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- SUPERCARS (6 xe) -->
+                    <div class="col car-item" data-category="supercars">
+                        <div class="card">
+                            <img src="https://www.bridgestone.com.vn/content/dam/consumer/pbo_seo-content/gia-xe-lamborghini-aventador-1.webp" class="card-img-top" alt="Aventador">
+                            <div class="card-body">
+                                <h5 class="card-title">Lamborghini Aventador SVJ</h5>
+                                <p class="card-text text-muted small">Cỗ máy V12 hút khí tự nhiên mang ADN thuần chủng của bò tót.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$520,000</span>
+                                    <a href="product.html?id=9" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="supercars">
+                        <div class="card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Red_2019_Ferrari_SF90_Stradale_%2848264238897%29_%28cropped%29.jpg/330px-Red_2019_Ferrari_SF90_Stradale_%2848264238897%29_%28cropped%29.jpg" class="card-img-top" alt="SF90">
+                            <div class="card-body">
+                                <h5 class="card-title">Ferrari SF90 Stradale</h5>
+                                <p class="card-text text-muted small">Đỉnh cao công nghệ Plug-in Hybrid thời thượng với sức mạnh 1000 Mã Lực.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$510,000</span>
+                                    <a href="product.html?id=10" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="supercars">
+                        <div class="card">
+                            <img src="https://www.winauto.vn/wp-content/uploads/2024/06/McLaren-750S-Winauto.jpg" class="card-img-top" alt="750S">
+                            <div class="card-body">
+                                <h5 class="card-title">McLaren 750S Coupe</h5>
+                                <p class="card-text text-muted small">Định nghĩa lại trải nghiệm lái siêu nhẹ và phản hồi chính xác đến từng mili-giây.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$330,000</span>
+                                    <a href="product.html?id=11" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="supercars">
+                        <div class="card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Porsche_992_GT3_1X7A0323.jpg/330px-Porsche_992_GT3_1X7A0323.jpg" class="card-img-top" alt="GT3RS">
+                            <div class="card-body">
+                                <h5 class="card-title">Porsche 911 GT3 RS (992)</h5>
+                                <p class="card-text text-muted small">Vũ khí tối thượng trên đường đua thương mại, thiết kế cánh gió khổng lồ.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$230,000</span>
+                                    <a href="product.html?id=12" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="supercars">
+                        <div class="card">
+                            <img src="https://www.winauto.vn/wp-content/uploads/2024/09/lamborghini-huracan-tecnica-2024-chi-tiet-thong-so-xe-va-gia-ban-moi-nhat-640x360.jpg" class="card-img-top" alt="Huracan">
+                            <div class="card-body">
+                                <h5 class="card-title">Lamborghini Huracan Tecnica</h5>
+                                <p class="card-text text-muted small">Sự kết hợp hoàn hảo giữa đường đua khốc liệt và phong cách sống hàng ngày.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$240,000</span>
+                                    <a href="product.html?id=13" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="supercars">
+                        <div class="card">
+                            <img src="https://www.carmudi.vn/_next/image/?url=https://static.carmudi.vn/wp-content/uploads/2020-05/pIhi5OJFtT.jpg&w=1200&q=75" class="card-img-top" alt="M8">
+                            <div class="card-body">
+                                <h5 class="card-title">BMW M8 Competition</h5>
+                                <p class="card-text text-muted small">Quái thú sang trọng vùng Bavaria mang trái tim uy lực vượt trội.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$135,000</span>
+                                    <a href="product.html?id=14" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- CONVERTIBLE (6 xe) -->
+                    <div class="col car-item" data-category="convertible">
+                        <div class="card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/2019_Ferrari_812_Superfast_S-A_6.5.jpg/330px-2019_Ferrari_812_Superfast_S-A_6.5.jpg" class="card-img-top" alt="812GTS">
+                            <div class="card-body">
+                                <h5 class="card-title">Ferrari 812 GTS</h5>
+                                <p class="card-text text-muted small">Siêu phẩm mui trần động cơ V12 đặt trước mạnh mẽ bậc nhất thế giới.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$430,000</span>
+                                    <a href="product.html?id=15" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="convertible">
+                        <div class="card">
+                            <img src="https://carpassion.vn/wp-content/uploads/2020/05/560512-1024x683.jpg" class="card-img-top" alt="EvoSpyder">
+                            <div class="card-body">
+                                <h5 class="card-title">Lamborghini Huracan Evo Spyder</h5>
+                                <p class="card-text text-muted small">Tận hưởng dải âm thanh gầm rú sắc nét từ khối động cơ V10 hút khí tự nhiên.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$290,000</span>
+                                    <a href="product.html?id=16" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="convertible">
+                        <div class="card">
+                            <img src="https://dailymuabanxe.net/wp-content/uploads/2022/08/McLaren-765LT_Spider.jpg" class="card-img-top" alt="765LTSpyder">
+                            <div class="card-body">
+                                <h5 class="card-title">McLaren 765LT Spider</h5>
+                                <p class="card-text text-muted small">Bản giới hạn Longtail mui trần hoang dại, tối ưu triệt để trọng lượng.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$385,000</span>
+                                    <a href="product.html?id=17" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="convertible">
+                        <div class="card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Porsche_911_No_1000000%2C_70_Years_Porsche_Sports_Car%2C_Berlin_%281X7A3888%29.jpg/330px-Porsche_911_No_1000000%2C_70_Years_Porsche_Sports_Car%2C_Berlin_%281X7A3888%29.jpg" class="card-img-top" alt="911Targa">
+                            <div class="card-body">
+                                <h5 class="card-title">Porsche 911 Targa 4S</h5>
+                                <p class="card-text text-muted small">Cơ cấu vòm kính mui trần cổ điển trường tồn với thời gian vô cùng lịch lãm.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$140,000</span>
+                                    <a href="product.html?id=18" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="convertible">
+                        <div class="card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Aston_Martin_DBS_-_Flickr_-_Alexandre_Pr%C3%A9vot_%2811%29_%28cropped%29.jpg/330px-Aston_Martin_DBS_-_Flickr_-_Alexandre_Pr%C3%A9vot_%2811%29_%28cropped%29.jpg" class="card-img-top" alt="DBSVolante">
+                            <div class="card-body">
+                                <h5 class="card-title">Aston Martin DBS Volante</h5>
+                                <p class="card-text text-muted small">Phong thái quý tộc Anh Quốc lịch lãm ẩn chứa sức mạnh V12 Twin-Turbo.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$390,000</span>
+                                    <a href="product.html?id=19" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col car-item" data-category="convertible">
+                        <div class="card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Festival_automobile_international_2015_-_Mercedes_AMG_GT_-_003.jpg/330px-Festival_automobile_international_2015_-_Mercedes_AMG_GT_-_003.jpg" class="card-img-top" alt="AMGGTC">
+                            <div class="card-body">
+                                <h5 class="card-title">Mercedes-AMG GT C Roadster</h5>
+                                <p class="card-text text-muted small">Thiết kế đầu dài quyến rũ mang hơi thở xe đua thể thao cơ bắp Đức.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
+                                    <span class="price">$165,000</span>
+                                    <a href="product.html?id=20" class="btn-primary-custom btn-sm">Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Sidebar Phân Khúc (Bên phải) -->
+            <div class="col-md-3">
+                <div class="sidebar-box">
+                    <h5>PHÂN KHÚC XE</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-1" id="filter-menu">
+                        <li><a href="#" class="filter-btn active" data-filter="all"><i class="bi bi-chevron-right small text-info"></i> Tất Cả Bộ Sưu Tập</a></li>
+                        <li><a href="#" class="filter-btn" data-filter="hypercars"><i class="bi bi-chevron-right small text-info"></i> Hypercars (Độc Bản)</a></li>
+                        <li><a href="#" class="filter-btn" data-filter="supercars"><i class="bi bi-chevron-right small text-info"></i> Supercars (Thể Thao)</a></li>
+                        <li><a href="#" class="filter-btn" data-filter="convertible"><i class="bi bi-chevron-right small text-info"></i> Convertible (Mui Trần)</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-item">
+            <h5>VỀ HYPERDRIVE</h5>
+            <p class="text-muted">Không gian kết nối những quý ông đam mê tốc độ và sở hữu phong cách sống thượng lưu, xa xỉ.</p>
+        </div>
+        <div class="footer-item">
+            <h5>KÊNH TRUYỀN THÔNG</h5>
+            <ul class="list-unstyled d-flex flex-column gap-2">
+                <li><a href="#"><i class="bi bi-facebook text-accent me-2"></i> Facebook Official VIP</a></li>
+                <li><a href="#"><i class="bi bi-instagram text-accent me-2"></i> Instagram HyperCars</a></li>
+                <li><a href="#"><i class="bi bi-youtube text-accent me-2"></i> YouTube Channel</a></li>
+            </ul>
+        </div>
+        <div class="footer-item">
+            <h5>TRỤ SỞ CHÍNH</h5>
+            <p class="text-muted"><i class="bi bi-geo-alt-fill text-accent me-2"></i> Khu đô thị Phú Mỹ Hưng, Quận 7, TP. HCM</p>
+        </div>
+    </div>
+
+    <div class="chat-bubble" onclick="toggleChat()">
+        <i class="bi bi-chat-dots-fill"></i>
+        <span class="chat-badge">1</span>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <div class="d-flex align-items-center gap-2">
+                <div class="chat-avatar">
+                    <i class="bi bi-person-circle text-info fs-4"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 text-white fw-bold" style="font-size: 14px;">HyperDrive Support</h6>
+                    <small class="text-success" style="font-size: 11px;"><i class="bi bi-circle-fill me-1" style="font-size: 8px;"></i>Đang trực tuyến</small>
+                </div>
+            </div>
+            <button class="btn-close-chat" onclick="toggleChat()"><i class="bi bi-x-lg"></i></button>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+            <div class="message system">
+                Chào mừng bạn đến với HyperDrive! Chúng tôi có thể hỗ trợ gì cho quý khách về các dòng siêu xe hôm nay?
+            </div>
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" id="chatInput" placeholder="Nhập tin nhắn..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()"><i class="bi bi-send-fill"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // Ẩn/Hiện hộp thoại chat
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            chatBox.classList.toggle('active');
+            // Ẩn badge thông báo khi đã mở chat
+            const badge = document.querySelector('.chat-badge');
+            if (badge) badge.style.display = 'none';
+        }
+
+        // Gửi tin nhắn của khách
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messageText = input.value.trim();
+            if (messageText === '') return;
+
+            const chatBody = document.getElementById('chatBody');
+
+            // Tạo tin nhắn của User
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.innerText = messageText;
+            chatBody.appendChild(userMsg);
+
+            // Xóa nội dung trong ô input và cuộn xuống cuối
+            input.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // Trả lời tự động sau 1 giây (Giả lập bot phản hồi)
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'message system';
+                botMsg.innerText = "Cảm ơn quý khách đã quan tâm. Chuyên viên tư vấn HyperDrive VIP sẽ liên hệ lại ngay qua mục quản trị hoặc số điện thoại của quý khách trong ít phút.";
+                chatBody.appendChild(botMsg);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 1000);
+        }
+
+        // Bấm Enter để gửi tin nhắn
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Logic JavaScript để xử lý Bộ lọc phân khúc -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const filterButtons = document.querySelectorAll(".filter-btn");
+            const carItems = document.querySelectorAll(".car-item");
+            const categoryTitle = document.getElementById("current-category-title");
+
+            filterButtons.forEach(button => {
+                button.addEventListener("click", function(e) {
+                    e.preventDefault(); // Ngăn trang bị cuộn lên đầu khi bấm thẻ a
+
+                    // Đổi trạng thái active cho Menu Sidebar
+                    filterButtons.forEach(btn => btn.classList.remove("active"));
+                    this.classList.add("active");
+
+                    const filterValue = this.getAttribute("data-filter");
+                    
+                    // Cập nhật tiêu đề hiển thị phân khúc
+                    categoryTitle.innerHTML = `<i class="bi bi-grid-3x3-gap-fill text-accent me-2"></i> ${this.textContent.trim()}`;
+
+                    // Lọc ẩn/hiện sản phẩm
+                    carItems.forEach(item => {
+                        if (filterValue === "all" || item.getAttribute("data-category") === filterValue) {
+                            item.style.display = "block";
+                        } else {
+                            item.style.display = "none";
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

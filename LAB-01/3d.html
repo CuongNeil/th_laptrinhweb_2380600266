@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng Trưng Bày 3D - HyperDrive</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+    
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <header>
+        <h1>PHÒNG XE THỰC TẾ ẢO</h1>
+        <span class="badge-price">Trải Nghiệm Tương Tác 360°</span>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">HYPERDRIVE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="collection.html">Bộ Sưu Tập</a></li>
+                    <li class="nav-item"><a class="nav-link" href="maintenance.html">Bảo Dưỡng</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-sm btn-info text-dark fw-bold rounded-pill px-3" href="3d.html">
+                            <i class="bi bi-unity me-1"></i> Phòng Xe 3D
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-main my-5">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="card bg-virtual-showroom border border-secondary rounded-4 overflow-hidden" style="height: 75vh;">
+                    
+                    <div class="card-header border-secondary d-flex justify-content-between align-items-center p-3 bg-dark">
+                        <ul class="nav nav-pills custom-tabs" id="showroomTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="exterior-tab" data-bs-toggle="tab" data-bs-target="#exterior-panel" type="button" role="tab">
+                                    <i class="bi bi-car-front-fill me-2"></i>Ngoại Thất 3D (Xoay Xe)
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="interior-tab" data-bs-toggle="tab" data-bs-target="#interior-panel" type="button" role="tab" onclick="initInterior()">
+                                    <i class="bi bi-eye-fill me-2"></i>Nội Thất Cabin 360°
+                                </button>
+                            </li>
+                        </ul>
+                        <span class="text-info small d-none d-md-inline-block"><i class="bi bi-info-circle me-1"></i> Chế độ tương tác cao cấp</span>
+                    </div>
+
+                    <div class="card-body p-0 position-relative bg-black h-100">
+                        <div class="tab-content h-100" id="showroomTabsContent">
+                            
+                            <div class="tab-pane fade show active h-100" id="exterior-panel" role="tabpanel">
+                                <model-viewer 
+                                    src="https://modelviewer.dev/shared-assets/models/glTF-Sample-Assets/Models/ToyCar/glTF-Binary/ToyCar.glb"
+                                    alt="Mô hình 3D Siêu Xe"
+                                    auto-rotate
+                                    camera-controls
+                                    shadow-intensity="2"
+                                    environment-image="neutral"
+                                    exposure="1.5"
+                                    class="w-100 h-100"
+                                    style="background-color: #0b0c10;">
+                                    <div class="viewer-hint"><i class="bi bi-hand-index-thumb me-2"></i> Nhấp giữ và di chuột để xoay xe tự do 360°</div>
+                                </model-viewer>
+                            </div>
+
+                            <div class="tab-pane fade h-100" id="interior-panel" role="tabpanel">
+                                <div id="panorama-viewer" class="w-100 h-100">
+                                    <div class="viewer-hint"><i class="bi bi-mouse-fill me-2"></i> Kéo chuột để ngó nghiêng | Cuộn chuột để Zoom nội thất</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-item">
+            <h5>VỀ HYPERDRIVE</h5>
+            <p class="text-muted">Không gian kết nối những quý ông đam mê tốc độ và sở hữu phong cách sống thượng lưu, xa xỉ.</p>
+        </div>
+        <div class="footer-item">
+            <h5>KÊNH TRUYỀN THÔNG</h5>
+            <ul class="list-unstyled d-flex flex-column gap-2">
+                <li><a href="#"><i class="bi bi-facebook text-accent me-2"></i> Facebook Official VIP</a></li>
+                <li><a href="#"><i class="bi bi-instagram text-accent me-2"></i> Instagram HyperCars</a></li>
+                <li><a href="#"><i class="bi bi-youtube text-accent me-2"></i> YouTube Channel</a></li>
+            </ul>
+        </div>
+        <div class="footer-item">
+            <h5>TRỤ SỞ CHÍNH</h5>
+            <p class="text-muted"><i class="bi bi-geo-alt-fill text-accent me-2"></i> Khu đô thị Phú Mỹ Hưng, Quận 7, TP. HCM</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+    <script>
+        let panoramaInitialized = false;
+        function initInterior() {
+            if (panoramaInitialized) return; 
+            
+            setTimeout(() => {
+                pannellum.viewer('panorama-viewer', {
+                    "type": "equirectangular",
+                    // Đổi sang link ảnh panorama nội thất cabin ô tô lưu trữ sạch, tránh lỗi CORS đường truyền
+                    "panorama": "https://pannellum.org/images/bmw.jpg",
+                    "autoLoad": true,
+                    "compass": false,
+                    "hfov": 100
+                });
+                panoramaInitialized = true;
+            }, 150); 
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+/* Style.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg: #0b0c10;
+    --card: #1f2833;
+    --text-main: #f5f7fa;
+    --muted: #94a3b8;
+    --accent: #66fcf1;       /* Cyan */
+    --accent-2: #0284c7;     /* Ocean Blue */
+    --form-bg: #151c24;      /* Titan Grey */
+    --radius: 12px;
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding-top: 20px;
+}
+
+/* Header mượt mà */
+header {
+    background: linear-gradient(90deg, #1f2833 0%, #0b0c10 100%);
+    color: #fff;
+    padding: 24px;
+    border-radius: var(--radius);
+    margin: 0 12px 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(102, 252, 241, 0.15);
+}
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* Thanh điều hướng */
+nav.navbar {
+    background-color: var(--card) !important;
+    margin: 0 12px 30px;
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+nav .navbar-brand { 
+    color: var(--accent) !important; 
+    font-weight: 700; 
+}
+nav .nav-link { 
+    color: #c5c6c7 !important; 
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+}
+nav .nav-link:hover, nav .nav-link.active { 
+    color: var(--accent) !important; 
+}
+
+/* Khung layout */
+.container-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Hero Section hoành tráng */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(11,12,16,0.9)), url('https://hips.hearstapps.com/hmg-prod/images/02-ss300p-3i4-front-1567703461.jpg?crop=0.772xw:0.772xh;0.126xw,0.156xh') no-repeat center center/cover;
+    border-radius: var(--radius);
+    padding: 80px 20px;
+    text-align: center;
+    margin-bottom: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Thẻ Card sản phẩm */
+.card {
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--card);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s;
+}
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+.card-img-top { width: 100%; height: 200px; object-fit: cover; }
+.card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.card-title { font-size: 1.2rem; font-weight: 700; color: #fff; }
+.price { font-weight: 700; color: var(--accent); font-size: 1.2rem; }
+
+/* Hệ thống Form trang liên hệ */
+.contact-form-container {
+    background-color: var(--form-bg);
+    border-radius: var(--radius);
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.contact-form-container h4 {
+    color: #ffffff;
+    font-weight: 700;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 12px;
+}
+.contact-form-container .form-label {
+    color: #e2e8f0 !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.contact-form-container .form-control, 
+.contact-form-container .form-select {
+    background-color: #0b0c10 !important;
+    border: 1px solid #475569 !important;
+    color: #ffffff !important;
+    padding: 12px 15px;
+    border-radius: 8px;
+}
+.contact-form-container .form-control:focus, 
+.contact-form-container .form-select:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(102, 252, 241, 0.2) !important;
+}
+
+/* Nút bấm */
+.btn-submit-vip {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #0b0c10;
+    font-weight: 700;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: opacity 0.2s;
+    width: 100%;
+}
+.btn-submit-vip:hover { opacity: 0.9; color: #fff; }
+
+.btn-primary-custom {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #0b0c10 !important;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-primary-custom:hover { opacity: 0.9; }
+
+/* Tiện ích */
+.map-box { border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+.badge-price { background: rgba(102, 252, 241, 0.1); color: var(--accent); padding: 6px 14px; border-radius: 999px; font-weight: 700; }
+.product-image-large { width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); }
+.text-muted { color: var(--muted) !important; }
+
+/* Sidebar */
+.sidebar-box { background: var(--card); border-radius: 12px; padding: 20px; border: 1px solid rgba(255,255,255,0.05); }
+.sidebar-box h5 { color: #fff; font-weight: 700; margin-bottom: 15px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
+.sidebar-box a { color: #c5c6c7; text-decoration: none; display: block; padding: 8px 0; font-weight: 600; }
+.sidebar-box a:hover { color: var(--accent); transform: translateX(4px); transition: all 0.2s; }
+
+/* Footer */
+.footer {
+    margin: 50px 12px 20px;
+    background: #1f2833;
+    color: #c5c6c7;
+    border-radius: 12px;
+    padding: 35px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.footer-item h5 { color: var(--accent); font-weight: 700; margin-bottom: 15px; }
+.footer-item p, .footer-item a { font-size: 0.9rem; color: #cbd5e1; text-decoration: none; }
+.footer-item a:hover { color: var(--accent); }
+@media(min-width:768px){ .footer { grid-template-columns: repeat(3, 1fr); } }
+
+/* vùng được phép cuộn */
+.scroll-area {
+    height: calc(100vh - 180px); 
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* làm scrollbar đẹp hơn (tuỳ chọn) */
+.scroll-area::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+.scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ================= CSS CHAT BOX HYPERDRIVE ================= */
+/* 1. Nút bong bóng chat */
+.chat-bubble {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #0dcaf0, #0d6efd);
+    /* Đồng bộ màu xanh neon giống nút khám phá của bạn */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(13, 202, 240, 0.4);
+    z-index: 9999;
+    transition: all 0.3s ease;
+}
+
+.chat-bubble:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 6px 20px rgba(13, 202, 240, 0.6);
+}
+
+/* Badge thông báo màu đỏ trên nút chat */
+.chat-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: #ff3b30;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 10px;
+    border: 2px solid #0b0c10;
+}
+
+/* 2. Khung hộp thoại chat */
+.chat-box {
+    position: fixed;
+    bottom: 105px;
+    right: 30px;
+    width: 360px;
+    height: 480px;
+    background-color: #11141a; /* Dark mode đồng bộ tone màu web */
+    border: 1px solid rgba(13, 202, 240, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    z-index: 9998;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Khi hộp thoại được kích hoạt */
+.chat-box.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+/* Header của khung chat */
+.chat-header {
+    background: #161b22;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-close-chat {
+    background: none;
+    border: none;
+    color: #8b949e;
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+.btn-close-chat:hover {
+    color: #ff3b30;
+}
+
+/* Thân chứa nội dung tin nhắn */
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #0d0f14;
+}
+
+/* Tùy chỉnh thanh cuộn của khung chat */
+.chat-body::-webkit-scrollbar {
+    width: 5px;
+}
+.chat-body::-webkit-scrollbar-thumb {
+    background: rgba(13, 202, 240, 0.2);
+    border-radius: 4px;
+}
+
+/* Định dạng bong bóng tin nhắn */
+.message {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+/* Tin nhắn của hệ thống/cửa hàng (Bên trái) */
+.message.system {
+    background-color: #21262d;
+    color: #e6edf3;
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+}
+
+/* Tin nhắn của khách hàng (Bên phải) */
+.message.user {
+    background: linear-gradient(135deg, #0dcaf0, #0d6efd);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 3px;
+    box-shadow: 0 2px 8px rgba(13, 202, 240, 0.2);
+}
+
+/* Khung nhập tin nhắn bên dưới */
+.chat-footer {
+    padding: 12px;
+    background-color: #161b22;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    gap: 8px;
+}
+
+.chat-footer input {
+    flex: 1;
+    background-color: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 8px 16px;
+    color: white;
+    font-size: 13px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.chat-footer input:focus {
+    border-color: #0dcaf0;
+}
+
+.chat-footer button {
+    background: linear-gradient(135deg, #0dcaf0, #0d6efd);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.chat-footer button:hover {
+    transform: scale(1.05);
+}
+/* ================= END CSS CHAT BOX ================= */
+
+/* ================= ĐỊNH DẠNG TRẠNG THÁI ACTIVE CHO SIDEBAR ================= */
+
+/* Định dạng cơ bản cho các nút khi ở trạng thái bình thường */
+.filter-btn {
+    display: block;
+    padding: 10px 15px;
+    color: #8b949e;          /* Màu chữ xám mặc định */
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+/* Hiệu ứng khi di chuột qua (Hover) */
+.filter-btn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding-left: 20px;     /* Dịch nhẹ sang phải tạo hiệu ứng chuyển động */
+}
+
+/* TRẠNG THÁI SÁNG LÊN KHI ĐƯỢC CHỌN (ACTIVE) */
+.filter-btn.active {
+    color: #0dcaf0 !important; /* Đổi chữ sang màu xanh Cyan neon đồng bộ giao diện */
+    background: linear-gradient(90deg, rgba(13, 202, 240, 0.15), transparent); /* Đổ nền gradient mờ */
+    font-weight: bold;         /* Làm đậm chữ để tăng sự nổi bật */
+    padding-left: 22px;        /* Giữ nguyên góc dịch chuyển khi active */
+    border-left: 3px solid #0dcaf0; /* Thêm một vạch màu xanh neon ở rìa trái nút */
+}
+
+/* Đổi màu icon chevron đi kèm khi nút đó được active */
+.filter-btn.active i {
+    color: #0dcaf0 !important;
+}
+
+/* ================= CSS TRANG BẢO DƯỠNG (MAINTENANCE) ================= */
+
+/* Card gói dịch vụ bảo dưỡng */
+.maintenance-card {
+    background-color: #11141a !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+    transition: all 0.3s ease;
+}
+
+.maintenance-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(13, 202, 240, 0.4) !important;
+    box-shadow: 0 10px 20px rgba(13, 202, 240, 0.1);
+}
+
+/* Gói premium (nổi bật ở giữa) */
+.premium-service {
+    border: 1px solid rgba(13, 202, 240, 0.3) !important;
+    box-shadow: 0 4px 15px rgba(13, 202, 240, 0.05);
+}
+
+/* Hộp lớn chứa Form đặt lịch */
+.booking-form-box {
+    background-color: #11141a;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Tùy chỉnh ô Input, Select, Textarea phong cách Dark */
+.form-control-custom {
+    background-color: #0d0f14 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    padding: 12px 16px !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-control-custom:focus {
+    border-color: #0dcaf0 !important;
+    box-shadow: 0 0 8px rgba(13, 202, 240, 0.2) !important;
+    outline: none;
+}
+
+/* Đổi màu chữ gợi ý trong ô input (placeholder) */
+.form-control-custom::placeholder {
+    color: #495057 !important;
+    font-size: 13px;
+}
+
+/* Nút xác nhận đặt lịch siêu xe */
+.btn-submit-booking {
+    background: linear-gradient(135deg, #0dcaf0, #0d6efd);
+    color: white;
+    border: none;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding: 14px 40px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(13, 202, 240, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-submit-booking:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(13, 202, 240, 0.5);
+}
+
+/* Định dạng giao diện lịch chọn ngày theo dark-theme */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* Chuyển icon lịch thành màu trắng */
+    cursor: pointer;
+}
+
+/* ================= CSS CHỨC NĂNG THỰC TẾ ẢO 3D & INTERIOR ================= */
+
+/* Hộp thông số xe tối */
+.bg-dark-box {
+    background-color: #11141a;
+}
+
+/* Nút kích hoạt xem 3D nằm đè lên hình ảnh sản phẩm */
+.btn-trigger-3d {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #0dcaf0, #0d6efd);
+    color: white;
+    border: none;
+    font-weight: bold;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px rgba(13, 202, 240, 0.4);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.btn-trigger-3d:hover {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 10px 30px rgba(13, 202, 240, 0.6);
+}
+
+/* Nền tối sâu cho Showroom ảo khi mở Fullscreen */
+.bg-virtual-showroom {
+    background-color: #080a0f !important;
+}
+
+/* Thiết kế lại các Tab điều hướng (Ngoại thất / Nội thất) */
+.custom-tabs .nav-link {
+    color: #8b949e !important;
+    background: transparent !important;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 20px !important;
+    padding: 8px 20px;
+    transition: all 0.2s ease;
+}
+
+.custom-tabs .nav-link.active {
+    color: #0dcaf0 !important;
+    background: rgba(13, 202, 240, 0.12) !important;
+    border: 1px solid rgba(13, 202, 240, 0.3);
+}
+
+/* Dòng chữ hướng dẫn người dùng tương tác */
+.viewer-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #0dcaf0;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    pointer-events: none; /* Tránh cản trở chuột kéo xoay xe */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    letter-spacing: 0.5px;
+}
+
+/* Tùy chỉnh thanh cuộn hoặc ẩn icon điều khiển mặc định thừa của Pannellum */
+.pnm-load-button {
+    background: #0dcaf0 !important;
+}

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Siêu Xe - HyperDrive Luxury</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="Style.css">
+    <style>
+        /* CSS Overrides tùy chỉnh riêng cho Layout sản phẩm để bảo đảm hiển thị tuyệt đối rõ ràng */
+        .btn-outline-gold {
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            background: transparent;
+            font-weight: 600;
+        }
+        .btn-outline-gold:hover {
+            background: var(--accent);
+            color: #000;
+        }
+        .info-label {
+            color: #94a3b8 !important; /* Xám sáng rõ ràng */
+            font-weight: 500;
+        }
+        .info-value {
+            color: #ffffff !important;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-accent fs-3" href="index.html">HYPERDRIVE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#productNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="productNavbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="collection.html">Bộ Sưu Tập</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5 py-2">
+        <a href="collection.html" class="btn btn-outline-gold mb-4 btn-sm py-2 px-3"><i class="bi bi-arrow-left"></i> Quay lại bộ sưu tập</a>
+        
+        <div class="row g-5">
+            <div class="col-md-7">
+                <img id="car-img" src="" class="img-fluid rounded shadow-lg" alt="Supercar" style="width: 100%; height: auto; object-fit: cover; border: 1px solid rgba(214, 175, 55, 0.2);">
+            </div>
+            
+            <div class="col-md-5">
+                <span id="car-badge" class="badge bg-warning text-dark mb-3 px-3 py-2 fw-bold">Bản Giới Hạn</span>
+                <h1 id="car-title" class="fw-bold text-white mb-2" style="font-size: 2.3rem; letter-spacing: -0.5px;">Tên siêu xe</h1>
+                <h3 id="car-price" class="text-accent fw-bold mb-4" style="font-size: 1.8rem;">Giá tiền</h3>
+                
+                <div class="p-4 rounded contact-form-container mb-4">
+                    <h5 class="text-white border-bottom pb-2 mb-3 fw-bold"><i class="bi bi-speedometer2 text-accent me-2"></i> Thông Số Kỹ Thuật</h5>
+                    <div class="row g-3 style-info-text" style="font-size: 0.95rem;">
+                        <div class="col-6 info-label">Phân khúc:</div>
+                        <div id="car-cat" class="col-6 text-accent fw-bold">N/A</div>
+
+                        <div class="col-6 info-label">Động cơ:</div>
+                        <div id="car-engine" class="col-6 info-value">V12</div>
+                        
+                        <div class="col-6 info-label">Tăng tốc (0-100km/h):</div>
+                        <div id="car-speed" class="col-6 info-value">2.4s</div>
+                        
+                        <div class="col-6 info-label">Vận tốc tối đa:</div>
+                        <div id="car-max" class="col-6 info-value">350 km/h</div>
+                    </div>
+                </div>
+
+                <p id="car-desc" class="text-light mb-4 lh-lg" style="font-size: 0.95rem; text-align: justify; opacity: 0.95;">Mô tả chi tiết siêu xe.</p>
+                
+                <button class="btn btn-submit-vip btn-lg w-100 py-3 shadow-lg" onclick="alert('Đã gửi yêu cầu tư vấn đặt cọc siêu xe này! Chuyên viên VIP của HyperDrive sẽ liên hệ lại quý khách ngay lập tức.')">LIÊN HỆ ĐẶT MUA NGAY</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const carData = {
+            "1": {
+                title: "Bugatti Chiron Super Sport",
+                price: "$3,900,000",
+                img: "https://hips.hearstapps.com/hmg-prod/images/02-ss300p-3i4-front-1567703461.jpg?crop=0.772xw:0.772xh;0.126xw,0.156xh",
+                category: "Hypercars (Siêu Độc Bản)",
+                engine: "W16 Quad-Turbo 8.0L - 1600 HP",
+                speed: "2.2 giây",
+                max: "440 km/h",
+                desc: "Kỷ lục tốc độ thế giới, động cơ W16 vô tiền khoáng hậu. Tuyệt tác đỉnh cao chứng minh sự vượt trội tối thượng của ngành công nghiệp ô tô đương đại."
+            },
+            "2": {
+                title: "Koenigsegg Jesko Absolut",
+                price: "$3,000,000",
+                img: "https://hips.hearstapps.com/mtg-prod/65c3016f8cefc1000a01aa22/koenigsegg-jesko-absolut-hypercar-4.jpg?*&w=768&width=768&q=75&format=webp",
+                category: "Hypercars (Siêu Độc Bản)",
+                engine: "V8 Twin-Turbo 5.0L - 1600 HP",
+                speed: "2.5 giây",
+                max: "500 km/h",
+                desc: "Quái vật cơ khí Thụy Điển với thiết kế tối ưu hệ số cản gió cực thấp, sinh ra với mục tiêu duy nhất: Chinh phục và phá vỡ rào cản tốc độ điên rồ nhất hành tinh."
+            },
+            "3": {
+                title: "Pagani Huayra Roadster BC",
+                price: "$3,500,000",
+                img: "https://hips.hearstapps.com/hmg-prod/images/pagani-huayra-bc-roadster-101-1564501503.jpg?crop=1xw:1xh;center,top",
+                category: "Hypercars (Siêu Độc Bản)",
+                engine: "V12 Twin-Turbo 6.0L - 791 HP",
+                speed: "2.9 giây",
+                max: "383 km/h",
+                desc: "Tác phẩm nghệ thuật phục hưng di động, chế tác thủ công hoàn toàn từ sợi Carbo-Titanium độc quyền siêu đắt đỏ theo triết lý của ngài Horacio Pagani."
+            },
+            "4": {
+                title: "McLaren Speedtail",
+                price: "$2,250,000",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/McLaren_Speedtail_Genf_2019_1Y7A5636.jpg/330px-McLaren_Speedtail_Genf_2019_1Y7A5636.jpg",
+                category: "Hypercars (Siêu Độc Bản)",
+                engine: "V8 Hybrid - 1035 HP",
+                speed: "3.0 giây",
+                max: "403 km/h",
+                desc: "Thiết kế giọt nước mượt mà kéo dài tối ưu khí động học cùng vị trí ghế lái trung tâm huyền thoại kế thừa trực tiếp từ biểu tượng McLaren F1."
+            },
+            "5": {
+                title: "Aston Martin Valkyrie",
+                price: "$3,200,000",
+                img: "https://hips.hearstapps.com/hmg-prod/images/2024-aston-martin-valkyrie-65b420df1e593.jpg?crop=1.00xw:0.846xh;0,0.0409xh&resize=2048:*",
+                category: "Hypercars (Siêu Độc Bản)",
+                engine: "V12 Hút khí tự nhiên 6.5L - 1160 HP",
+                speed: "2.6 giây",
+                max: "400 km/h",
+                desc: "Được nhào nặn dưới bàn tay thiên tài Adrian Newey, mang nguyên vẹn tinh hoa cấu trúc cơ khí và lực nén của xe đua F1 lên đường phố thương mại."
+            },
+            "6": {
+                title: "Rimac Nevera",
+                price: "$2,400,000",
+                img: "https://dailymuabanxe.net/wp-content/uploads/2022/08/Rimac-Nevera.jpg",
+                category: "Hypercars (Siêu Độc Bản)",
+                engine: "4 Động cơ điện độc lập - 1914 HP",
+                speed: "1.81 giây",
+                max: "412 km/h",
+                desc: "Mở ra kỷ nguyên gia tốc không tưởng mới cho thế giới. Sức mạnh điện đột phá đem lại khả năng phản hồi tức thì và bám đường tối đa khi ôm cua."
+            },
+            "7": {
+                title: "Ferrari LaFerrari Aperta",
+                price: "$4,500,000",
+                img: "https://b3185117.smushcdn.com/3185117/wp-content/uploads/2023/09/230110_Ferrari-LaFerrari-15-820x586.jpg?lossy=1&strip=1&webp=1",
+                category: "Hypercars (Siêu Độc Bản)",
+                engine: "V12 Hybrid 6.3L - 950 HP",
+                speed: "2.7 giây",
+                max: "350 km/h",
+                desc: "Phiên bản mui trần kỷ niệm khép lại kỷ nguyên siêu xe Hybrid đầu tiên của hãng, giữ giá trị đấu giá công khai thuộc hàng đắt đỏ hàng đầu thế giới."
+            },
+            "8": {
+                title: "Mercedes-AMG One",
+                price: "$2,700,000",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Mercedes-AMG_One_at_the_2022_Goodwood_Festival_of_Speed.jpg/330px-Mercedes-AMG_One_at_the_2022_Goodwood_Festival_of_Speed.jpg",
+                category: "Hypercars (Siêu Độc Bản)",
+                engine: "V6 Hybrid 1.6L (Động cơ F1) - 1063 HP",
+                speed: "2.9 giây",
+                max: "352 km/h",
+                desc: "Dự án điên rồ đưa trực tiếp khối động cơ xe đua F1 thực tế của đội vô địch thế giới Mercedes-AMG Petronas áp dụng hoàn chỉnh lên xe thương mại."
+            },
+            "9": {
+                title: "Lamborghini Aventador SVJ",
+                price: "$520,000",
+                img: "https://www.bridgestone.com.vn/content/dam/consumer/pbo_seo-content/gia-xe-lamborghini-aventador-1.webp",
+                category: "Supercars (Thể Thao)",
+                engine: "V12 Hút khí tự nhiên 6.5L - 770 HP",
+                speed: "2.8 giây",
+                max: "351 km/h",
+                desc: "Cỗ máy cơ bắp mang ADN bò tót gầm rú hoang dại, trang bị hệ thống khí động học chủ động ALA 2.0 giúp thiết lập kỷ lục tại trường đua Nürburgring."
+            },
+            "10": {
+                title: "Ferrari SF90 Stradale",
+                price: "$510,000",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Red_2019_Ferrari_SF90_Stradale_(48264238897)_(cropped).jpg/330px-Red_2019_Ferrari_SF90_Stradale_(48264238897)_(cropped).jpg",
+                category: "Supercars (Thể Thao)",
+                engine: "V8 Twin-Turbo Plug-in Hybrid - 1000 HP",
+                speed: "2.5 giây",
+                max: "340 km/h",
+                desc: "Siêu xe thương mại cốt lõi mạnh nhất của Ferrari, sự giao thoa đỉnh cao giữa động cơ xăng tăng áp uy lực và hệ thống mô-tơ điện thông minh."
+            },
+            "11": {
+                title: "McLaren 750S Coupe",
+                price: "$330,000",
+                img: "https://www.winauto.vn/wp-content/uploads/2024/06/McLaren-750S-Winauto.jpg",
+                category: "Supercars (Thể Thao)",
+                engine: "V8 Twin-Turbo 4.0L - 750 HP",
+                speed: "2.8 giây",
+                max: "332 km/h",
+                desc: "Kế thừa xuất sắc từ dòng 720S, tối ưu hóa trọng lượng nhẹ hơn và nhạy bén hơn nhờ cấu trúc sợi carbon liền khối Monocage danh tiếng."
+            },
+            "12": {
+                title: "Porsche 911 GT3 RS (992)",
+                price: "$230,000",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Porsche_992_GT3_1X7A0323.jpg/330px-Porsche_992_GT3_1X7A0323.jpg",
+                category: "Supercars (Thể Thao)",
+                engine: "Boxer 6 Xilanh phẳng 4.0L - 518 HP",
+                speed: "3.2 giây",
+                max: "296 km/h",
+                desc: "Cỗ máy tối ưu cho đường đua trường nhưng hoàn toàn hợp pháp trên đường phố, sở hữu cánh gió lớn tích hợp hệ thống giảm lực cản DRS như F1."
+            },
+            "13": {
+                title: "Lamborghini Huracan Tecnica",
+                price: "$240,000",
+                img: "https://www.winauto.vn/wp-content/uploads/2024/09/lamborghini-huracan-tecnica-2024-chi-tiet-thong-so-xe-va-gia-ban-moi-nhat-640x360.jpg",
+                category: "Supercars (Thể Thao)",
+                engine: "V10 Hút khí tự nhiên 5.2L - 631 HP",
+                speed: "3.2 giây",
+                max: "325 km/h",
+                desc: "Sự cân bằng lý tưởng giữa phong cách sống sang trọng mỗi ngày và bản năng bứt tốc mạnh mẽ trên những đường đua track-day khốc liệt."
+            },
+            "14": {
+                title: "BMW M8 Competition",
+                price: "$135,000",
+                img: "https://www.carmudi.vn/_next/image/?url=https://static.carmudi.vn/wp-content/uploads/2020-05/pIhi5OJFtT.jpg&w=1200&q=75",
+                category: "Supercars (Thể Thao)",
+                engine: "V8 TwinPower Turbo 4.4L - 617 HP",
+                speed: "3.2 giây",
+                max: "305 km/h",
+                desc: "Chiếc Grand Tourer xa xỉ, uy quyền bậc nhất của hãng xe xứ Bavaria, mang trọn vẹn hiệu năng thể thao ẩn giấu dưới lớp vỏ quý phái."
+            },
+            "15": {
+                title: "Ferrari 812 GTS",
+                price: "$430,000",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/2019_Ferrari_812_Superfast_S-A_6.5.jpg/330px-2019_Ferrari_812_Superfast_S-A_6.5.jpg",
+                category: "Convertible (Mui Trần)",
+                engine: "V12 Hút khí tự nhiên 6.5L - 789 HP",
+                speed: "3.0 giây",
+                max: "340 km/h",
+                desc: "Siêu phẩm Grand Tourer mui trần sở hữu khối động cơ đặt trước kiêu hãnh gầm vang, định hình phong cách sống phóng khoáng, đẳng cấp thượng lưu."
+            },
+            "16": {
+                title: "Lamborghini Huracan Evo Spyder",
+                price: "$290,000",
+                img: "https://carpassion.vn/wp-content/uploads/2020/05/560512-1024x683.jpg",
+                category: "Convertible (Mui Trần)",
+                engine: "V10 Hút khí tự nhiên 5.2L - 631 HP",
+                speed: "3.1 giây",
+                max: "325 km/h",
+                desc: "Hạ mui siêu nhanh để cảm nhận trực tiếp luồng không khí tự do và tiếng gầm đanh thép đầy ma mị phát ra từ khối động cơ V10 hút khí tự nhiên."
+            },
+            "17": {
+                title: "McLaren 765LT Spider",
+                price: "$385,000",
+                img: "https://dailymuabanxe.net/wp-content/uploads/2022/08/McLaren-765LT_Spider.jpg",
+                category: "Convertible (Mui Trần)",
+                engine: "V8 Twin-Turbo 4.0L - 765 HP",
+                speed: "2.8 giây",
+                max: "330 km/h",
+                desc: "Phiên bản mui trần Longtail sản xuất giới hạn đầy cực đoan, tối giản triệt để trọng lượng để tối ưu khả năng tăng tốc ép ga dính ghế."
+            },
+            "18": {
+                title: "Porsche 911 Targa 4S",
+                price: "$140,000",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Porsche_911_No_1000000,_70_Years_Porsche_Sports_Car,_Berlin_(1X7A3888).jpg/330px-Porsche_911_No_1000000,_70_Years_Porsche_Sports_Car,_Berlin_(1X7A3888).jpg",
+                category: "Convertible (Mui Trần)",
+                engine: "Boxer 6 Xilanh tăng áp kép 3.0L - 443 HP",
+                speed: "3.6 giây",
+                max: "304 km/h",
+                desc: "Cơ chế vòm kính mui trần Targa mang tính biểu tượng vượt thời gian, là sự kết hợp hoàn mỹ giữa giá trị di sản cổ điển và công nghệ lái hiện đại."
+            },
+            "19": {
+                title: "Aston Martin DBS Volante",
+                price: "$390,000",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Aston_Martin_DBS_-_Flickr_-_Alexandre_Pr%C3%A9vot_(11)_(cropped).jpg/330px-Aston_Martin_DBS_-_Flickr_-_Alexandre_Pr%C3%A9vot_(11)_(cropped).jpg",
+                category: "Convertible (Mui Trần)",
+                engine: "V12 Twin-Turbo 5.2L - 715 HP",
+                speed: "3.6 giây",
+                max: "340 km/h",
+                desc: "Hiện thân cho phong thái điềm tĩnh, quý tộc của mật vụ Anh Quốc. Sự pha trộn xuất sắc giữa vẻ ngoài lịch lãm quyến rũ và sức mạnh V12 hoang dại."
+            },
+            "20": {
+                title: "Mercedes-AMG One",
+                price: "$165,000",
+                img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Festival_automobile_international_2015_-_Mercedes_AMG_GT_-_003.jpg/330px-Festival_automobile_international_2015_-_Mercedes_AMG_GT_-_003.jpg",
+                category: "Convertible (Mui Trần)",
+                engine: "V8 Twin-Turbo 4.0L - 550 HP",
+                speed: "3.7 giây",
+                max: "316 km/h",
+                desc: "Thiết kế đầu xe thuôn dài gợi cảm mang đậm âm hưởng tỷ lệ vàng cổ điển Đức, mang lại hiệu năng cơ động, linh hoạt xuất thần trên đường phố."
+            }
+        };
+
+        // Phân tích ID từ thanh địa chỉ URL (?id=X)
+        const params = new URLSearchParams(window.location.search);
+        const carId = params.get('id') || "1"; 
+        const car = carData[carId];
+
+        // Đổ dữ liệu động vào cây DOM HTML
+        if (car) {
+            document.getElementById('car-title').innerText = car.title;
+            document.getElementById('car-price').innerText = car.price;
+            document.getElementById('car-img').src = car.img;
+            document.getElementById('car-img').alt = car.title;
+            document.getElementById('car-cat').innerText = car.category;
+            document.getElementById('car-engine').innerText = car.engine;
+            document.getElementById('car-speed').innerText = car.speed;
+            document.getElementById('car-max').innerText = car.max;
+            document.getElementById('car-desc').innerText = car.desc;
+            
+            // Xử lý đổi màu sắc và nhãn của Badge theo phân khúc cho chuyên nghiệp
+            const badge = document.getElementById('car-badge');
+            if(parseInt(carId) <= 8) {
+                badge.innerText = "Hypercar Siêu Độc Bản";
+                badge.style.backgroundColor = "#d4af37"; /* Vàng Gold */
+                badge.style.color = "#000000";
+            } else if(parseInt(carId) <= 14) {
+                badge.innerText = "Supercar Thể Thao";
+                badge.style.backgroundColor = "#b91c1c"; /* Đỏ Racing */
+                badge.style.color = "#ffffff";
+            } else {
+                badge.innerText = "Convertible Mui Trần";
+                badge.style.backgroundColor = "#0284c7"; /* Xanh Ocean */
+                badge.style.color = "#ffffff";
+            }
+        } else {
+            // Xử lý lỗi Fallback nếu ID truyền vào không hợp lệ
+            document.querySelector('.container.my-5').innerHTML = `
+                <div class="text-center py-5">
+                    <h2 class="text-warning">Mẫu siêu xe hiện chưa cập nhật!</h2>
+                    <p class="text-muted">Bộ sưu tập độc quyền của HyperDrive đang tuyển chọn mẫu xe này.</p>
+                    <a href="collection.html" class="btn btn-outline-gold mt-3">Quay lại Bộ sưu tập</a>
+                </div>
+            `;
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
