@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Liên hệ với chúng tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="bg-white p-4 rounded-3 shadow-sm h-100">
+                <h4 class="fw-bold text-dark mb-4">Thông tin liên hệ</h4>
+                <p class="text-muted mb-4">Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc góp ý nào, vui lòng liên hệ với ShopViet qua các kênh dưới đây.</p>
+
+                <div class="d-flex gap-3 mb-4">
+                    <div class="fs-4 text-danger"><i class="bi bi-geo-alt"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-0 text-dark">Địa chỉ cửa hàng</h6>
+                        <span class="text-muted small">Thành phố Hồ Chí Minh, Việt Nam</span>
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-4">
+                    <div class="fs-4 text-danger"><i class="bi bi-telephone"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-0 text-dark">Hotline hỗ trợ</h6>
+                        <span class="text-muted small">1900 xxxx (8:00 - 22:00)</span>
+                    </div>
+                </div>
+                <div class="d-flex gap-3">
+                    <div class="fs-4 text-danger"><i class="bi bi-envelope"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-0 text-dark">Email chăm sóc</h6>
+                        <span class="text-muted small">support@shopviet.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="bg-white p-4 rounded-3 shadow-sm">
+                <h4 class="fw-bold text-dark mb-3">Gửi lời nhắn cho chúng tôi</h4>
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium text-secondary">Họ và tên</label>
+                        <input type="text" class="form-control" placeholder="Nhập họ tên của bạn">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium text-secondary">Địa chỉ Email</label>
+                        <input type="email" class="form-control" placeholder="name@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium text-secondary">Nội dung lời nhắn</label>
+                        <textarea class="form-control" rows="4" placeholder="Hãy nhập nội dung bạn cần hỗ trợ..."></textarea>
+                    </div>
+                    <button type="button" class="btn btn-danger px-4 py-2 fw-semibold shadow-sm rounded-3" onclick="alert('Cảm ơn bạn đã gửi liên hệ! Chúng tôi sẽ phản hồi sớm nhất.')">
+                        Gửi đi ngay
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

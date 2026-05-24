@@ -1,0 +1,202 @@
+﻿@model WebsiteBanHang.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none text-muted">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none text-muted">Sản phẩm</a></li>
+            <li class="breadcrumb-item active text-dark fw-medium" aria-current="page">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="card border-0 shadow-sm rounded-3 overflow-hidden bg-white p-4 mb-4">
+        <div class="row g-4">
+
+            <div class="col-md-5">
+                <div class="main-image-wrapper border rounded-3 text-center p-2 bg-light mb-3 position-relative overflow-hidden" style="height: 400px;">
+                    <img id="mainProductImg" src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/default.jpg" : Model.ImageUrl)"
+                         alt="@Model.Name" class="w-100 h-100 object-fit-contain" />
+                </div>
+
+                @if (Model.ImageUrls != null && Model.ImageUrls.Any())
+                {
+                    <div class="d-flex gap-2 overflow-x-auto pb-2" id="thumbGallery">
+                        <div class="thumb-wrapper border rounded active-thumb" onclick="changeImage('@Model.ImageUrl', this)">
+                            <img src="@Model.ImageUrl" class="object-fit-cover" width="70" height="70" />
+                        </div>
+                        @foreach (var imageUrl in Model.ImageUrls)
+                        {
+                            <div class="thumb-wrapper border rounded" onclick="changeImage('@imageUrl', this)">
+                                <img src="@imageUrl" class="object-fit-cover" width="70" height="70" />
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-7 d-flex flex-column justify-content-between ps-md-4">
+                <form asp-controller="Cart" asp-action="AddToCart" method="post" class="h-100 d-flex flex-column justify-content-between">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+
+                    <div>
+                        <h3 class="fw-bold text-dark lh-sm mb-3">
+                            <span class="badge bg-danger me-2 align-middle fs-6" style="font-weight: 500;">Yêu thích</span>
+                            @Model.Name
+                        </h3>
+
+                        <div class="d-flex align-items-center gap-3 mb-3 text-muted small">
+                            <div>
+                                <span class="text-warning fw-bold">4.9</span>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                            <div class="vr"></div>
+                            <div><span class="text-dark fw-medium">128</span> Đánh giá</div>
+                            <div class="vr"></div>
+                            <div><span class="text-dark fw-medium">4.2k</span> Đã bán</div>
+                        </div>
+
+                        <div class="bg-light p-3 rounded-3 mb-4">
+                            <span class="text-muted text-decoration-line-through me-2 fs-6">@((Model.Price * 1.2m).ToString("#,##0")) đ</span>
+                            <span class="text-danger fw-bold fs-2">@Model.Price.ToString("#,##0") <span class="fs-5">đ</span></span>
+                            <span class="badge bg-danger-subtle text-danger ms-2 font-monospace">-20%</span>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="row mb-2">
+                                <div class="col-3 text-secondary">Mã danh mục:</div>
+                                <div class="col-9 text-dark fw-medium">@Model.CategoryId</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-3 text-secondary">Vận chuyển:</div>
+                                <div class="col-9 text-dark">
+                                    <i class="bi bi-truck me-1 text-success"></i> Miễn phí vận chuyển toàn quốc
+                                </div>
+                            </div>
+
+                            <div class="row align-items-center mt-3">
+                                <div class="col-3 text-secondary">Số lượng:</div>
+                                <div class="col-9">
+                                    <div class="input-group" style="width: 130px;">
+                                        <button class="btn btn-outline-secondary btn-sm" type="button" onclick="decreaseQty()">-</button>
+                                        <input type="text" id="quantityInput" name="quantity" class="form-control form-control-sm text-center fw-bold" value="1" readonly>
+                                        <button class="btn btn-outline-secondary btn-sm" type="button" onclick="increaseQty()">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <div class="row g-2">
+                            <div class="col-sm-6">
+                                <button type="submit" class="btn btn-outline-danger btn-lg w-100 py-3 fw-semibold bg-danger-subtle text-danger border-danger hover-btn-cart">
+                                    <i class="bi bi-cart-plus me-2 fs-5"></i>Thêm vào giỏ hàng
+                                </button>
+                            </div>
+                            <div class="col-sm-6">
+                                <button type="submit" class="btn btn-danger btn-lg w-100 py-3 fw-semibold shadow-sm">
+                                    Mua ngay
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-top d-flex gap-3">
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-dark px-3">
+                                <i class="bi bi-pencil-square me-1"></i> Sửa SP (Admin)
+                            </a>
+                            <a asp-action="Index" class="btn btn-sm btn-outline-secondary px-3">
+                                <i class="bi bi-arrow-left me-1"></i> Quay lại cửa hàng
+                            </a>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 bg-white p-4">
+        <h5 class="fw-bold text-dark border-bottom pb-3 mb-3 text-uppercase font-monospace tracking-wide text-secondary">
+            Chi tiết sản phẩm
+        </h5>
+        <div class="product-description text-dark lh-lg p-2" style="white-space: pre-line;">
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                @Model.Description
+            }
+            else
+            {
+                <span class="text-muted italic">Sản phẩm hiện tại chưa được cập nhật mô tả chi tiết từ nhà bán hàng.</span>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f5f5f5;
+    }
+
+    .thumb-wrapper {
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+        opacity: 0.6;
+    }
+
+        .thumb-wrapper:hover, .active-thumb {
+            border-color: #ee4d2d !important; /* Cam Shopee */
+            opacity: 1;
+        }
+
+    .active-thumb {
+        box-shadow: 0 0 0 2px #ee4d2d;
+    }
+
+    .hover-btn-cart:hover {
+        background-color: #ffdbd4 !important;
+    }
+
+    .product-description {
+        font-size: 0.95rem;
+        color: #4a4a4a;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        // Xử lý chuyển đổi ảnh chính khi bấm vào ảnh phụ
+        function changeImage(url, element) {
+            document.getElementById('mainProductImg').src = url;
+
+            // Xóa class active của các ảnh cũ
+            const thumbs = document.querySelectorAll('.thumb-wrapper');
+            thumbs.forEach(t => t.classList.remove('active-thumb'));
+
+            // Thêm class active cho ảnh vừa chọn
+            element.classList.add('active-thumb');
+        }
+
+        // Tăng giảm số lượng mua hàng thực tế
+        const qtyInput = document.getElementById('quantityInput');
+        function increaseQty() {
+            let current = parseInt(qtyInput.value) || 1;
+            qtyInput.value = current + 1;
+        }
+        function decreaseQty() {
+            let current = parseInt(qtyInput.value) || 1;
+            if (current > 1) {
+                qtyInput.value = current - 1;
+            }
+        }
+    </script>
+}

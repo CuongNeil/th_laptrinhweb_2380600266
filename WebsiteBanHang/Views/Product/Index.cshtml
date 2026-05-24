@@ -1,0 +1,282 @@
+﻿@model IEnumerable<WebsiteBanHang.Models.Product>
+
+@{
+    ViewData["Title"] = "Chợ Mua Sắm Trực Tuyến";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int? currentCat = ViewBag.CurrentCategoryId as int?;
+    string currentSort = ViewBag.CurrentSortBy as string ?? "pho-bien";
+}
+
+<div class="container my-4">
+    <div class="row g-3 mb-4">
+        <div class="col-lg-8">
+            <div id="shopeeBanner" class="carousel slide shadow-sm rounded-4 overflow-hidden h-100" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#shopeeBanner" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#shopeeBanner" data-bs-slide-to="1"></button>
+                </div>
+                <div class="carousel-inner h-100" style="min-height: 260px; max-height: 260px;">
+                    <div class="carousel-item active h-100">
+                        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=2070" class="d-block w-100 h-100 object-fit-cover" alt="Siêu Sale">
+                    </div>
+                    <div class="carousel-item h-100">
+                        <img src="https://images.unsplash.com/photo-1472851294608-062f824d296e?q=80&w=2070" class="d-block w-100 h-100 object-fit-cover" alt="Khuyến mãi lớn">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#shopeeBanner" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#shopeeBanner" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+        <div class="col-lg-4 d-none d-lg-flex flex-column gap-3">
+            <div class="rounded-4 overflow-hidden flex-grow-1 shadow-sm position-relative">
+                <img src="https://bazaarvietnam.vn/wp-content/uploads/2025/12/xu-huong-thoi-trang-xuan-he-2026-3d-floral.jpg" class="w-100 h-100 object-fit-cover position-absolute" alt="Sub 1">
+                <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-25 d-flex align-items-center p-3">
+                    <span class="text-white fw-bold fs-5">Xu Hướng Thời Trang</span>
+                </div>
+            </div>
+            <div class="rounded-4 overflow-hidden flex-grow-1 shadow-sm position-relative">
+                <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=600" class="w-100 h-100 object-fit-cover position-absolute" alt="Sub 2">
+                <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-25 d-flex align-items-center p-3">
+                    <span class="text-white fw-bold fs-5">Công Nghệ Đỉnh Cao</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-4 p-3 d-flex flex-wrap justify-content-around shadow-sm mb-4 border small gap-2">
+        <div class="d-flex align-items-center gap-2 text-dark"><i class="bi bi-shield-check text-danger fs-5"></i> 100% Hàng Chính Hãng</div>
+        <div class="d-flex align-items-center gap-2 text-dark"><i class="bi bi-truck text-danger fs-5"></i> Miễn Phí Vận Chuyển</div>
+        <div class="d-flex align-items-center gap-2 text-dark"><i class="bi bi-arrow-counterclockwise text-danger fs-5"></i> 7 Ngày Trả Hàng Tự Do</div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="card border-0 shadow-sm rounded-4 sticky-top overflow-hidden" style="top: 90px;">
+                <div class="card-header bg-white border-0 pt-3 pb-2 px-3">
+                    <h6 class="fw-bold text-uppercase tracking-wider text-secondary mb-0" style="font-size: 0.8rem;"><i class="bi bi-grid-3x3-gap-fill me-2 text-danger"></i>Danh Mục Sản Phẩm</h6>
+                </div>
+                <div class="list-group list-group-flush px-2 pb-3 pt-1">
+                    <a asp-action="Index" asp-route-sortBy="@currentSort"
+                       class="list-group-item list-group-item-action border-0 rounded-3 mb-1 py-2.5 small fw-medium d-flex align-items-center justify-content-between @(currentCat == null ? "active-cat shadow-sm" : "text-dark-menu")">
+                        <span><i class="bi bi-circle-square me-2"></i>Tất cả sản phẩm</span>
+                        <i class="bi bi-chevron-right fs-xs text-muted opacity-50"></i>
+                    </a>
+
+                    <a asp-action="Index" asp-route-categoryId="1" asp-route-sortBy="@currentSort"
+                       class="list-group-item list-group-item-action border-0 rounded-3 mb-1 py-2.5 small fw-medium d-flex align-items-center justify-content-between @(currentCat == 1 ? "active-cat shadow-sm" : "text-dark-menu")">
+                        <span><i class="bi bi-phone me-2"></i>Điện thoại & Máy tính bảng</span>
+                        <i class="bi bi-chevron-right fs-xs text-muted opacity-50"></i>
+                    </a>
+
+                    <a asp-action="Index" asp-route-categoryId="2" asp-route-sortBy="@currentSort"
+                       class="list-group-item list-group-item-action border-0 rounded-3 mb-1 py-2.5 small fw-medium d-flex align-items-center justify-content-between @(currentCat == 2 ? "active-cat shadow-sm" : "text-dark-menu")">
+                        <span><i class="bi bi-laptop me-2"></i>Laptop & Máy tính bộ</span>
+                        <i class="bi bi-chevron-right fs-xs text-muted opacity-50"></i>
+                    </a>
+
+                    <a asp-action="Index" asp-route-categoryId="3" asp-route-sortBy="@currentSort"
+                       class="list-group-item list-group-item-action border-0 rounded-3 mb-1 py-2.5 small fw-medium d-flex align-items-center justify-content-between @(currentCat == 3 ? "active-cat shadow-sm" : "text-dark-menu")">
+                        <span><i class="bi bi-backpack me-2"></i>Thời trang nam nữ</span>
+                        <i class="bi bi-chevron-right fs-xs text-muted opacity-50"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9 col-md-12">
+            <div class="d-flex justify-content-between align-items-center bg-white p-3 rounded-4 mb-3 shadow-sm border">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="text-secondary small fw-medium me-1">Sắp xếp theo:</span>
+
+                    <a asp-action="Index" asp-route-categoryId="@currentCat" asp-route-sortBy="pho-bien"
+                       class="btn btn-sm rounded-3 px-3 fw-medium @(currentSort == "pho-bien" ? "btn-danger shadow-sm" : "btn-light border text-secondary")">
+                        Phổ biến
+                    </a>
+
+                    <a asp-action="Index" asp-route-categoryId="@currentCat" asp-route-sortBy="moi-nhat"
+                       class="btn btn-sm rounded-3 px-3 fw-medium @(currentSort == "moi-nhat" ? "btn-danger shadow-sm" : "btn-light border text-secondary")">
+                        Mới nhất
+                    </a>
+
+                    <a asp-action="Index" asp-route-categoryId="@currentCat" asp-route-sortBy="ban-chay"
+                       class="btn btn-sm rounded-3 px-3 fw-medium @(currentSort == "ban-chay" ? "btn-danger shadow-sm" : "btn-light border text-secondary")">
+                        Bán chạy
+                    </a>
+                </div>
+                <div>
+                    <a asp-action="Create" class="btn btn-sm btn-success rounded-3 px-3 fw-medium border-0 bg-gradient shadow-sm"><i class="bi bi-plus-circle me-1"></i>Thêm SP</a>
+                </div>
+            </div>
+
+            <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
+                @if (!Model.Any())
+                {
+                    <div class="col-12 text-center py-5 bg-white rounded-4 shadow-sm border">
+                        <i class="bi bi-bag-x text-muted" style="font-size: 3.5rem;"></i>
+                        <p class="text-secondary mt-2 mb-0 fw-medium">Không tìm thấy sản phẩm nào phù hợp.</p>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm product-card transition-all position-relative overflow-hidden bg-white rounded-4">
+                                <span class="position-absolute top-0 start-0 bg-gradient text-white text-uppercase fw-bold px-2.5 py-1 small rounded-bottom-end z-3 shadow-sm fs-xxs" style="background: linear-gradient(45deg, #ee4d2d, #ff7337);">Yêu thích</span>
+                                <div class="discount-badge z-3">-15%</div>
+
+                                <div class="position-relative overflow-hidden bg-light rounded-top-4 img-container" style="padding-top: 100%;">
+                                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/default.jpg" : item.ImageUrl)"
+                                         class="position-absolute top-50 start-50 translate-middle w-100 h-100 object-fit-cover product-img"
+                                         alt="@item.Name" />
+                                </div>
+
+                                <div class="card-body p-2.5 d-flex flex-column justify-content-between bg-white">
+                                    <div>
+                                        <h6 class="card-title text-dark text-truncate-2 small mb-2 lh-base">
+                                            @item.Name
+                                        </h6>
+                                    </div>
+                                    <div>
+                                        <div class="d-flex align-items-baseline gap-1 mb-2.5">
+                                            <span class="text-danger fw-bold fs-5">@item.Price.ToString("#,##0")<u class="fs-xs ms-0.5 text-decoration-none">đ</u></span>
+                                            <span class="text-muted text-decoration-line-through fs-xs">@((item.Price * 1.15m).ToString("#,##0"))đ</span>
+                                        </div>
+
+                                        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                                            <input type="hidden" name="productId" value="@item.Id" />
+                                            <div class="row g-1 mb-1">
+                                                <div class="col-4">
+                                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary w-100 py-1.5 rounded-3 border-secondary-subtle hover-dark" title="Xem chi tiết">
+                                                        <i class="bi bi-eye"></i>
+                                                    </a>
+                                                </div>
+                                                <div class="col-8">
+                                                    <button type="submit" class="btn btn-sm btn-danger w-100 py-1.5 rounded-3 fw-medium bg-gradient border-0 d-flex align-items-center justify-content-center gap-1" style="background: linear-gradient(45deg, #ee4d2d, #ff5722);">
+                                                        <i class="bi bi-cart-plus"></i> Mua ngay
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+
+                                        <div class="admin-actions-wrapper pt-2 border-top mt-2 d-flex justify-content-between align-items-center rounded">
+                                            <span class="text-muted fw-bold font-monospace fs-xs">Hệ thống:</span>
+                                            <div class="btn-group">
+                                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-link text-primary p-0 me-2 text-decoration-none fs-xs fw-semibold">
+                                                    <i class="bi bi-pencil-square"></i> Sửa
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-link text-danger p-0 text-decoration-none fs-xs fw-semibold">
+                                                    <i class="bi bi-trash3"></i> Xóa
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f7f9fa;
+    }
+
+    /* Định dạng font chữ nhỏ */
+    .fs-xs {
+        font-size: 0.75rem !important;
+    }
+
+    .fs-xxs {
+        font-size: 0.625rem !important;
+    }
+
+    /* Rút gọn văn bản thành 2 dòng */
+    .text-truncate-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: normal;
+    }
+
+    /* Hiệu ứng chuyển động mượt mà cho Card */
+    .transition-all {
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .product-card {
+        border: 1px solid #edf1f3 !important;
+    }
+
+        /* Hiệu ứng Đập vào mắt (Hover Card) */
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(238, 77, 45, 0.12) !important;
+            border-color: #ee4d2d !important;
+        }
+
+            .product-card:hover .product-img {
+                transform: translate(-50%, -50%) scale(1.06);
+            }
+
+    .product-img {
+        transition: transform 0.4s ease;
+    }
+
+    /* Tag giảm giá góc phải */
+    .discount-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background-color: #fff1f0;
+        color: #ff4d4f;
+        font-weight: 700;
+        font-size: 0.7rem;
+        padding: 2px 6px;
+        border-bottom-left-radius: 8px;
+        border: 1px solid #ffccc7;
+    }
+
+    /* Tùy chỉnh danh mục đang chọn */
+    .active-cat {
+        background: #fdeee2 !important;
+        color: #ee4d2d !important;
+        font-weight: 600 !important;
+    }
+
+    .text-dark-menu {
+        color: #4a4a4a;
+        transition: background 0.2s ease;
+    }
+
+        .text-dark-menu:hover {
+            background-color: #f8f9fa;
+            color: #ee4d2d;
+        }
+
+    /* Tối ưu hóa khối Admin ẩn/hiện tinh tế */
+    .admin-actions-wrapper {
+        opacity: 0.4;
+        transition: opacity 0.2s ease;
+    }
+
+    .product-card:hover .admin-actions-wrapper {
+        opacity: 1;
+    }
+
+    .hover-dark:hover {
+        background-color: #edf1f3;
+        color: #333 !important;
+    }
+</style>

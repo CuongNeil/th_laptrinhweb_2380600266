@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-dark">Tạo tài khoản mới</h3>
+                    <p class="text-muted small">Trở thành thành viên của ShopViet ngay hôm nay</p>
+                </div>
+
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium text-secondary">Họ và tên</label>
+                        <input type="text" class="form-control bg-light py-2" placeholder="Nguyễn Văn A" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium text-secondary">Địa chỉ Email</label>
+                        <input type="email" class="form-control bg-light py-2" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium text-secondary">Mật khẩu</label>
+                        <input type="password" class="form-control bg-light py-2" placeholder="Tối thiểu 6 ký tự" required>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" class="form-check-input" id="terms" required>
+                        <label class="form-check-label small text-secondary" for="terms">Tôi đồng ý với các chính sách và điều khoản của cửa hàng.</label>
+                    </div>
+
+                    <button type="button" class="btn btn-danger w-100 py-2.5 fw-semibold rounded-3 shadow-sm mb-3" onclick="alert('Đăng ký thành công! Hãy chuyển sang đăng nhập.')">
+                        Đăng ký tài khoản
+                    </button>
+                </form>
+
+                <div class="text-center mt-3 small">
+                    <span class="text-muted">Bạn đã có tài khoản rồi?</span>
+                    <a asp-controller="Account" asp-action="Login" class="text-decoration-none text-danger fw-medium">Đăng nhập</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

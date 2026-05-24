@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Tin tức công nghệ & Xu hướng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h3 class="fw-bold text-dark mb-4"><i class="bi bi-newspaper text-danger me-2"></i> Tin tức & Xu hướng</h3>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden bg-white">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500" class="card-img-top object-fit-cover" height="200" alt="News">
+                <div class="card-body">
+                    <span class="badge bg-danger-subtle text-danger mb-2">Xu hướng</span>
+                    <h5 class="card-title fw-bold text-dark">Top 5 xu hướng công nghệ nổi bật năm 2026</h5>
+                    <p class="card-text text-muted small text-truncate-3">Khám phá những bước nhảy vọt của công nghệ thông minh đang thay đổi thói quen mua sắm toàn cầu...</p>
+                    <a asp-controller="Home" asp-action="DetailNews" asp-route-id="1" class="btn btn-sm btn-outline-danger mt-2">Đọc thêm</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden bg-white">
+                <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=500" class="card-img-top object-fit-cover" height="200" alt="News">
+                <div class="card-body">
+                    <span class="badge bg-success-subtle text-success mb-2">Kinh nghiệm</span>
+                    <h5 class="card-title fw-bold text-dark">Mẹo chọn mua đồ điện tử chuẩn chất lượng</h5>
+                    <p class="card-text text-muted small text-truncate-3">Làm sao để không bị hớ khi mua sắm online?...</p>
+                    <a asp-controller="Home" asp-action="DetailNews" asp-route-id="2" class="btn btn-sm btn-outline-danger mt-2">Đọc thêm</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden bg-white">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500" class="card-img-top object-fit-cover" height="200" alt="News">
+                <div class="card-body">
+                    <span class="badge bg-primary-subtle text-primary mb-2">Thông báo</span>
+                    <h5 class="card-title fw-bold text-dark">Chương trình tri ân khách hàng - Freeship toàn quốc</h5>
+                    <p class="card-text text-muted small text-truncate-3">ShopViet chính thức triển khai chiến dịch miễn phí vận chuyển...</p>
+                    <a asp-controller="Home" asp-action="DetailNews" asp-route-id="3" class="btn btn-sm btn-outline-danger mt-2">Đọc thêm</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .text-truncate-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: normal;
+    }
+</style>

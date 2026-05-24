@@ -1,0 +1,102 @@
+﻿@{
+    int newsId = ViewBag.NewsId ?? 1;
+    string title = "";
+    string date = "23/05/2026";
+    string author = "Ban Biên Tập ShopViet";
+    string category = "";
+    string imageUrl = "";
+
+    // Giả lập dữ liệu chi tiết dựa theo ID bài viết
+    switch (newsId)
+    {
+        case 1:
+            title = "Top 5 xu hướng công nghệ nổi bật năm 2026";
+            category = "Xu hướng";
+            imageUrl = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000";
+            break;
+        case 2:
+            title = "Mẹo chọn mua đồ điện tử chuẩn chất lượng khi mua sắm online";
+            category = "Kinh nghiệm";
+            imageUrl = "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=1000";
+            break;
+        case 3:
+            title = "Chương trình tri ân khách hàng - Miễn phí vận chuyển toàn quốc";
+            category = "Thông báo";
+            imageUrl = "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000";
+            break;
+        default:
+            title = "Tin tức ShopViet";
+            category = "Tin tức";
+            imageUrl = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000";
+            break;
+    }
+
+    ViewData["Title"] = title;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5" style="max-width: 800px;">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-transparent p-0 small">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="News" class="text-decoration-none text-muted">Tin tức</a></li>
+            <li class="breadcrumb-item active text-danger" aria-current="page">@category</li>
+        </ol>
+    </nav>
+
+    <h1 class="fw-bold text-dark mb-3 lh-sm" style="font-size: 2.2rem;">@title</h1>
+
+    <div class="d-flex align-items-center gap-3 text-secondary small pb-3 mb-4 border-bottom">
+        <span class="badge bg-danger-subtle text-danger px-2.5 py-1">@category</span>
+        <span><i class="bi bi-calendar3 me-1"></i> @date</span>
+        <span><i class="bi bi-person me-1"></i> Tác giả: <strong>@author</strong></span>
+    </div>
+
+    <div class="rounded-3 overflow-hidden shadow-sm mb-4">
+        <img src="@imageUrl" class="w-100 object-fit-cover" style="max-height: 400px;" alt="@title">
+    </div>
+
+    <div class="article-content text-dark fs-5 lh-lg" style="text-align: justify; font-family: 'Georgia', serif;">
+        @if (newsId == 1)
+        {
+            <p class="fw-bold">Năm 2026 đánh dấu bước nhảy vọt lớn của công nghệ trí tuệ nhân tạo (AI) và các thiết bị kết nối thông minh, trực tiếp thay đổi thói quen mua sắm và sinh hoạt của người tiêu dùng trên toàn cầu.</p>
+            <p>Dưới đây là 5 xu hướng công nghệ nổi bật được dự báo sẽ thống trị thị trường trong năm nay:</p>
+
+            <h4 class="fw-bold mt-4 mb-2 text-dark">1. Trợ lý mua sắm cá nhân hóa bằng AI</h4>
+            <p>Không còn dừng lại ở việc lọc sản phẩm theo bộ lọc thủ công, hệ thống AI thế hệ mới có thể trò chuyện, hiểu mong muốn cốt lõi của khách hàng và đưa ra gợi ý chuẩn xác tới 95% theo sở thích và ngân sách riêng biệt.</p>
+
+            <h4 class="fw-bold mt-4 mb-2 text-dark">2. Hệ sinh thái nhà thông minh siêu kết nối</h4>
+            <p>Các thiết bị gia dụng từ tủ lạnh, tivi cho đến hệ thống đèn chiếu sáng giờ đây được đồng bộ hóa tối đa, tự động hóa các tác vụ quản lý năng lượng và thực phẩm một cách tối ưu nhất.</p>
+
+            <p class="mt-4">Hãy cùng ShopViet cập nhật liên tục các sản phẩm công nghệ mới nhất để không bỏ lỡ những trải nghiệm tuyệt vời này!</p>
+        }
+        else if (newsId == 2)
+        {
+            <p class="fw-bold">Mua sắm trực tuyến mang lại sự tiện lợi vượt trội, tuy nhiên làm thế nào để không gặp phải tình trạng \"hàng thật không giống ảnh quảng cáo\"? Dưới đây là những kinh nghiệm xương máu dành cho bạn.</p>
+
+            <h4 class="fw-bold mt-4 mb-2 text-dark">1. Đọc kỹ thông số kỹ thuật thay vì nhìn hình ảnh</h4>
+            <p>Hình ảnh thường được chụp dưới góc độ ánh sáng chuyên nghiệp hoặc đã qua chỉnh sửa màu sắc. Do đó, kích thước thực tế (dài x rộng x cao), chất liệu cấu thành và chế độ bảo hành mới là những thông tin đáng tin cậy nhất.</p>
+
+            <h4 class="fw-bold mt-4 mb-2 text-dark">2. Ưu tiên kiểm tra đánh giá có kèm hình ảnh/video thực tế</h4>
+            <p>Phần bình luận của các khách hàng đã mua trước đó là kho tàng thông tin quý giá. Hãy chú ý đến những bài đánh giá chấm 4-5 sao có đính kèm clip quay cận cảnh sản phẩm để có cái nhìn trực quan nhất.</p>
+        }
+        else
+        {
+            <p class="fw-bold">Nhằm tri ân sự đồng hành và ủng hộ của quý khách hàng trong suốt thời gian qua, ShopViet chính thức khởi động chiến dịch siêu ưu đãi đặc biệt lớn nhất năm.</p>
+
+            <h4 class="fw-bold mt-4 mb-2 text-dark">Nội dung chương trình:</h4>
+            <ul>
+                <li><strong>Miễn phí vận chuyển 100%:</strong> Áp dụng cho mọi đơn hàng có giá trị từ 150.000đ trở lên trên phạm vi toàn quốc.</li>
+                <li><strong>Tặng kèm Voucher:</strong> Giảm ngay 10% cho đơn hàng kế tiếp đối với khách hàng để lại đánh giá sản phẩm.</li>
+                <li><strong>Thời gian áp dụng:</strong> Từ hôm nay cho đến hết tháng này.</li>
+            </ul>
+            <p class="mt-4">Cơ hội mua sắm thả ga không lo về phí ship! Hãy nhanh tay chọn những mặt hàng yêu thích vào giỏ hàng ngay hôm nay.</p>
+        }
+    </div>
+
+    <div class="mt-5 pt-4 border-top">
+        <a asp-controller="Home" asp-action="News" class="btn btn-outline-dark rounded-pill px-4 btn-sm">
+            <i class="bi bi-arrow-left me-2"></i>Quay lại danh sách tin tức
+        </a>
+    </div>
+</div>

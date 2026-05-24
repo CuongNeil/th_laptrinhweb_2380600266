@@ -1,0 +1,89 @@
+﻿@model WebsiteBanHang.Models.Product
+
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">Sản phẩm</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Xóa sản phẩm</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-header bg-danger text-white py-3 rounded-top-3">
+                    <h5 class="card-title mb-0 fw-bold">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> Xác nhận xóa sản phẩm?
+                    </h5>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="alert alert-warning border-0 p-3 mb-4 rounded-3 d-flex align-items-center">
+                        <i class="bi bi-info-circle-fill fs-4 me-3 text-warning"></i>
+                        <span class="small fw-medium text-dark">
+                            Hành động này không thể hoàn tác. Toàn bộ thông tin và hình ảnh của sản phẩm này sẽ bị gỡ bỏ khỏi hệ thống cửa hàng.
+                        </span>
+                    </div>
+
+                    <div class="row g-4 align-items-center">
+                        <div class="col-sm-4 text-center">
+                            <div class="border rounded-3 p-2 bg-light mx-auto overflow-hidden" style="width: 140px; height: 140px;">
+                                <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/default.jpg" : Model.ImageUrl)"
+                                     alt="@Model.Name" class="w-100 h-100 object-fit-cover rounded" />
+                            </div>
+                            <small class="text-muted d-block mt-2">Mã SP: #@Model.Id</small>
+                        </div>
+
+                        <div class="col-sm-8">
+                            <h4 class="fw-bold text-dark mb-2">@Model.Name</h4>
+                            <div class="fs-5 text-danger fw-bold mb-2">
+                                @Model.Price.ToString("#,##0") <u>đ</u>
+                            </div>
+                            <p class="text-secondary small mb-1">
+                                <strong>Mã danh mục:</strong> @Model.CategoryId
+                            </p>
+                            <p class="text-secondary small mb-0 text-truncate">
+                                <strong>Mô tả ngắn:</strong> @(string.IsNullOrEmpty(Model.Description) ? "Không có mô tả" : Model.Description)
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr class="text-muted my-4">
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2">
+                                <i class="bi bi-arrow-left me-1"></i> Hủy bỏ & Quay lại
+                            </a>
+                            <button type="submit" class="btn btn-danger px-5 py-2 fw-semibold shadow-sm">
+                                <i class="bi bi-trash3-fill me-1"></i> Xác nhận Xóa vĩnh viễn
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .breadcrumb-item a {
+        color: #6c757d;
+    }
+
+    .breadcrumb-item.active {
+        color: #212529;
+        font-weight: 500;
+    }
+</style>
