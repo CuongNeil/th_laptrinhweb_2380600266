@@ -1,0 +1,53 @@
+﻿@model WebsiteBanHang.Models.Product
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<div class="amazon-delete-container">
+    <div class="delete-card-panel">
+        <div class="delete-header">
+            <span class="warning-icon">⚠</span>
+            <h2 class="delete-panel-title">Xác nhận xóa sản phẩm</h2>
+        </div>
+
+        <p class="delete-warning-text">
+            <strong>Cảnh báo:</strong> Bạn có chắc chắn muốn xóa sản phẩm này không? Hành động này không thể hoàn tác và dữ liệu sản phẩm sẽ bị xóa vĩnh viễn khỏi hệ thống.
+        </p>
+
+        <div class="delete-product-summary">
+            <div class="summary-image">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.Name" />
+                }
+                else
+                {
+                    <div class="no-img-box">Không có ảnh</div>
+                }
+            </div>
+            <div class="summary-info">
+                <h3 class="product-title">@Model.Name</h3>
+                <div class="product-price">
+                    Giá bán: <span>@string.Format("{0:N0}", Model.Price) đ</span>
+                </div>
+                @if (Model.Category != null)
+                {
+                    <div class="product-category">
+                        Danh mục: <span>@Model.Category.Name</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <hr class="delete-divider" />
+
+        <form asp-action="DeleteConfirmed" method="post" class="delete-actions-form">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-submit-actions">
+                <button type="submit" class="btn-amz-danger-confirm">Xác nhận xóa</button>
+                <a asp-action="Index" class="btn-amz-cancel-back">Hủy bỏ (Quay lại)</a>
+            </div>
+        </form>
+    </div>
+</div>

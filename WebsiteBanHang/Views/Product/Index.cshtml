@@ -1,0 +1,119 @@
+﻿@model IEnumerable<WebsiteBanHang.Models.Product>
+
+<div class="amazon-feed-container">
+    <aside class="amazon-sidebar">
+        <div class="category-sidebar">
+            <h6 class="fw-bold text-uppercase mb-3">Danh mục sản phẩm</h6>
+            <ul class="list-unstyled">
+
+                <li class="mb-2">
+                    <a asp-action="Index" asp-controller="Product" asp-route-searchString="" asp-route-categoryId=""
+                       class="text-decoration-none @(ViewBag.CurrentCategoryId == null ? "text-danger fw-bold" : "text-dark")">
+                        • Tất cả gia dụng
+                    </a>
+                </li>
+
+                @if (ViewBag.CategoriesList != null)
+                {
+                    // Duyệt qua danh sách danh mục gốc trong ViewBag để đảm bảo không bao giờ bị mất hoặc thay đổi khi tìm kiếm
+                    foreach (var cat in ViewBag.CategoriesList)
+                    {
+                        bool isCurrentCat = (ViewBag.CurrentCategoryId == cat.Id);
+                        <li class="mb-2 ms-2">
+                            <a asp-action="Index"
+                               asp-controller="Product"
+                               asp-route-categoryId="@cat.Id"
+                               class="text-decoration-none @(isCurrentCat ? "text-danger fw-bold" : "text-muted")">
+                                • @cat.Name
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <h3 class="sidebar-title">Ưu Đãi & Dịch Vụ</h3>
+            <label class="sidebar-checkbox-label">
+                <input type="checkbox" checked disabled>
+                <span>✓ Giao hàng miễn phí</span>
+            </label>
+        </div>
+    </aside>
+
+    <main class="amazon-main-content">
+        <div class="feed-header-bar">
+            <h2 class="feed-title">Sản phẩm nổi bật</h2>
+            <span class="products-count" id="products-count">Hiển thị @Model.Count() sản phẩm</span>
+        </div>
+
+        <div class="amazon-products-grid">
+            @foreach (var product in Model)
+            {
+                <div class="amazon-product-card" data-cat-name="@(product.Category?.Name ?? "Uncategorized")">
+                    <div class="product-image-wrapper">
+                        <img src="@product.ImageUrl" alt="@product.Name" />
+                        @if (product.Category != null)
+                        {
+                            <span class="product-badge">@product.Category.Name</span>
+                        }
+                    </div>
+
+                    <div class="product-details-wrapper">
+                        <h3 class="product-title-link">
+                            <a asp-action="Details" asp-route-id="@product.Id">@product.Name</a>
+                        </h3>
+
+                        <p class="product-description-text">@product.Description</p>
+
+                        <div class="product-price-block">
+                            <span class="price-whole">@string.Format("{0:N0}", product.Price)</span><span class="price-symbol">đ</span>
+                        </div>
+
+                        <span class="delivery-status">Giao hàng miễn phí</span>
+                    </div>
+
+                    <div class="product-buttons-actions">
+                        <a class="amz-btn amz-btn-primary" asp-action="Details" asp-route-id="@product.Id">Xem chi tiết</a>
+                        <div class="amz-btn-group-secondary">
+                            <a class="amz-btn amz-btn-secondary" asp-action="Edit" asp-route-id="@product.Id">Sửa</a>
+                            <a class="amz-btn amz-btn-danger" asp-action="Delete" asp-route-id="@product.Id">Xóa</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.filter-item').forEach(item => {
+            item.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Đổi trạng thái active cho menu chữ
+                document.querySelectorAll('.filter-item').forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+
+                const selectedCat = this.getAttribute('data-category');
+                const cards = document.querySelectorAll('.amazon-product-card');
+                let visibleCount = 0;
+
+                // Duyệt qua từng card sản phẩm để ẩn hoặc hiện
+                cards.forEach(card => {
+                    const productCat = card.getAttribute('data-cat-name');
+                    if (selectedCat === 'all' || productCat === selectedCat) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Cập nhật lại số lượng thông báo trên màn hình
+                document.getElementById('products-count').innerText = `Hiển thị ${visibleCount} sản phẩm`;
+            });
+        });
+    </script>
+}

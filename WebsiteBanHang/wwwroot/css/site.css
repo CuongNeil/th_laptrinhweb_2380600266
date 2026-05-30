@@ -1,0 +1,953 @@
+﻿/* ================= PRODUCT GRID CARD SYSTEM ================= */
+
+/* Màu nền tổng thể xám nhẹ giúp các khối sản phẩm màu trắng nổi bật */
+body {
+    background-color: #f3f3f3;
+    color: #0f1111;
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.amazon-feed-container {
+    max-width: 1500px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.feed-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    color: #222;
+}
+
+/* Khởi tạo Grid thông minh tự tính toán số cột theo độ rộng màn hình */
+.amazon-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* Khối bao bọc từng sản phẩm (Card) */
+.amazon-product-card {
+    background-color: #ffffff;
+    border: 1px solid #e7e7e7;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    /* Hiệu ứng đổ bóng nhẹ khi rê chuột vào sản phẩm */
+    .amazon-product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+/* Khu vực hiển thị khung ảnh vuông vắn */
+.product-image-wrapper {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+    .product-image-wrapper img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain; /* Đảm bảo hình ảnh không bị bóp méo tỉ lệ */
+    }
+
+/* Nhãn tên danh mục đính kèm góc ảnh */
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #232f3e;
+    color: #ffffff;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* Khối chứa thông tin chữ */
+.product-details-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tên sản phẩm */
+.product-title-link a {
+    color: #007185;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Giới hạn tên tối đa 2 dòng, dài quá tự ẩn */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 6px 0;
+}
+
+    .product-title-link a:hover {
+        color: #c45500;
+        text-decoration: underline;
+    }
+
+/* Đoạn mô tả sản phẩm tinh giản màu xám */
+.product-description-text {
+    font-size: 13px;
+    color: #565959;
+    margin: 0 0 12px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Giới hạn mô tả tối đa 2 dòng */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Định dạng Giá Tiền nổi bật */
+.product-price-block {
+    margin-bottom: 6px;
+}
+
+.price-whole {
+    font-size: 22px;
+    font-weight: 700;
+    color: #b12704; /* Màu đỏ đô chuẩn giá bán */
+}
+
+.price-symbol {
+    font-size: 13px;
+    color: #b12704;
+    vertical-align: super; /* Đẩy chữ 'đ' nhỏ lên phía trên */
+    font-weight: 600;
+    margin-left: 2px;
+}
+
+/* Dòng trạng thái vận chuyển */
+.delivery-status {
+    font-size: 12px;
+    color: #565959;
+    margin-bottom: 15px;
+}
+
+    .delivery-status::before {
+        content: "✓ ";
+        color: #e47911;
+        font-weight: bold;
+    }
+
+/* ================= NÚT THAO TÁC CỦA CARD ================= */
+.product-buttons-actions {
+    margin-top: auto; /* Luôn ép cụm nút bám chắc vào đáy */
+}
+
+.amz-btn {
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 20px; /* Bo tròn dài hiện đại */
+    border: 1px solid;
+    box-shadow: 0 2px 5px rgba(213,217,217,.3);
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+}
+
+/* Nút chính: Xem chi tiết (Vàng cam chủ đạo) */
+.amz-btn-primary {
+    background-color: #ffd814;
+    border-color: #fcd200;
+    color: #0f1111;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+    .amz-btn-primary:hover {
+        background-color: #f7ca00;
+        border-color: #f2c200;
+    }
+
+/* Hàng chứa 2 nút Sửa và Xóa */
+.amz-btn-group-secondary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+/* Nút Sửa (Màu trắng bạc nhã nhặn) */
+.amz-btn-secondary {
+    background-color: #ffffff;
+    border-color: #d5d9d9;
+    color: #0f1111;
+}
+
+    .amz-btn-secondary:hover {
+        background-color: #f7fafa;
+        border-color: #c8cbcb;
+    }
+
+/* Nút Xóa (Màu hồng cam cảnh báo nhạt) */
+.amz-btn-danger {
+    background-color: #fcf0f0;
+    border-color: #f5c2c2;
+    color: #af2323;
+}
+
+    .amz-btn-danger:hover {
+        background-color: #fbe3e3;
+        border-color: #eeb1b1;
+    }
+/* ================= PRODUCT DETAILS SHOPPING SYSTEM ================= */
+
+.amazon-details-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Thanh điều hướng quay lại */
+.details-breadcrumb {
+    margin-bottom: 20px;
+}
+
+    .details-breadcrumb a {
+        color: #007185;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+        .details-breadcrumb a:hover {
+            color: #c45500;
+            text-decoration: underline;
+        }
+
+/* Chia bố cục thành 2 cột bằng Flexbox */
+.product-details-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #e7e7e7;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* Cột chứa ảnh chiếm 45% bề rộng */
+.details-image-column {
+    flex: 1 1 450px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.main-image-card {
+    width: 100%;
+    max-height: 450px;
+    border: 1px solid #f2f2f2;
+    border-radius: 4px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+
+    .main-image-card img {
+        max-width: 100%;
+        max-height: 400px;
+        object-fit: contain; /* Giúp ảnh to không bị méo, giữ nguyên tỷ lệ */
+    }
+
+.no-image-placeholder {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    color: #aaa;
+}
+
+/* Cột thông tin chiếm phần còn lại */
+.details-info-column {
+    flex: 1 2 500px;
+}
+
+/* Tên sản phẩm */
+.details-product-title {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #0f1111;
+    margin: 0 0 10px 0;
+}
+
+/* Danh mục */
+.details-category {
+    font-size: 14px;
+    color: #565959;
+}
+
+    .details-category span {
+        color: #007185;
+        font-weight: 500;
+    }
+
+/* Đường phân cách mảnh thanh lịch */
+.divider {
+    border: 0;
+    border-top: 1px solid #e7e7e7;
+    margin: 15px 0;
+}
+
+/* Khối giá tiền */
+.details-price-block {
+    display: flex;
+    align-items: baseline;
+    margin: 15px 0;
+}
+
+.price-label {
+    font-size: 15px;
+    color: #565959;
+    margin-right: 10px;
+}
+
+.price-amount {
+    font-size: 30px; /* Giá cực lớn và đậm */
+    font-weight: 700;
+    color: #b12704;
+}
+
+.price-currency {
+    font-size: 16px;
+    color: #b12704;
+    font-weight: 600;
+    vertical-align: super;
+    margin-left: 2px;
+}
+
+/* Khối các dòng cam kết mua sắm */
+.trust-badges {
+    background-color: #f7f9fa;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+.badge-item {
+    font-size: 13px;
+    color: #333;
+    margin: 6px 0;
+}
+
+    .badge-item::before {
+        color: #e47911;
+        font-weight: bold;
+    }
+
+    .badge-item span {
+        font-weight: 600;
+    }
+
+/* Khối mô tả sản phẩm */
+.details-description-block h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #0f1111;
+}
+
+.details-description-block p {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Khu vực nút bấm */
+.details-action-buttons {
+    margin-top: 25px;
+}
+
+/* Nút Mua/Giỏ hàng bản to, bo tròn mềm mại */
+.btn-buy-now {
+    width: 100%;
+    max-width: 300px;
+    background-color: #ffd814;
+    border: 1px solid #fcd200;
+    color: #0f1111;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 25px;
+    box-shadow: 0 2px 5px rgba(213,217,217,.5);
+    cursor: pointer;
+    transition: background 0.15s;
+    display: block;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+    .btn-buy-now:hover {
+        background-color: #f7ca00;
+        border-color: #f2c200;
+    }
+
+/* Link quản trị (Sửa sản phẩm) */
+.admin-quick-links {
+    margin-top: 15px;
+}
+
+.btn-edit-link {
+    display: inline-block;
+    padding: 6px 15px;
+    background: #fff;
+    border: 1px solid #d5d9d9;
+    border-radius: 4px;
+    color: #0f1111;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+    .btn-edit-link:hover {
+        background: #f7fafa;
+        border-color: #c8cbcb;
+    }
+/* ================= AMAZON ADMINISTRATIVE FORM SYSTEM ================= */
+
+.amazon-edit-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Link Breadcrumb */
+.edit-breadcrumb {
+    margin-bottom: 15px;
+}
+
+    .edit-breadcrumb a {
+        color: #007185;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+        .edit-breadcrumb a:hover {
+            text-decoration: underline;
+            color: #c45500;
+        }
+
+/* Khung bảng điều khiển trung tâm */
+.edit-card-panel {
+    background-color: #ffffff;
+    border: 1px solid #d5d9d9;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.edit-panel-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #0f1111;
+    margin: 0 0 25px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e7e7e7;
+}
+
+/* Bố cục chia 2 cột */
+.form-layout-split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.form-fields-column {
+    flex: 1 1 500px;
+}
+
+.form-image-column {
+    flex: 0 1 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Định dạng các ô nhập liệu (Input Groups) */
+.amz-form-group {
+    margin-bottom: 18px;
+}
+
+    .amz-form-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f1111;
+        margin-bottom: 6px;
+    }
+
+.amz-form-control {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #a6a9a9;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #0f1111;
+    box-sizing: border-box;
+    transition: all 0.15s ease;
+}
+
+    /* Hiệu ứng viền xanh khi nhấn vào ô nhập liệu chuẩn Amazon */
+    .amz-form-control:focus {
+        outline: none;
+        border-color: #007185;
+        box-shadow: 0 0 0 3px #c8f3fa;
+    }
+
+.amz-textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.amz-select {
+    height: 38px;
+    cursor: pointer;
+}
+
+/* Thông báo lỗi Validation màu đỏ */
+.text-danger-msg {
+    font-size: 12px;
+    color: #ba0933;
+    display: block;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+/* Khung hiển thị ảnh xem trước bên phải */
+.image-preview-box {
+    width: 100%;
+    height: 250px;
+    border: 1px solid #d5d9d9;
+    border-radius: 4px;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 12px;
+    padding: 10px;
+}
+
+    .image-preview-box img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+.no-img-text {
+    color: #767676;
+    font-size: 13px;
+}
+
+/* Custom lại nút Chọn File nhìn cho mượt */
+.file-upload-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+}
+
+.amz-file-input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.amz-file-label {
+    display: block;
+    background: #f0f2f2;
+    border: 1px solid #d5d9d9;
+    border-radius: 4px;
+    padding: 8px 15px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: #0f1111;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(213,217,217,.3);
+}
+
+    .amz-file-label:hover {
+        background: #e3e6e6;
+    }
+
+.help-text {
+    font-size: 12px;
+    color: #565959;
+    display: block;
+    margin-top: 4px;
+}
+
+.form-divider {
+    border: 0;
+    border-top: 1px solid #e7e7e7;
+    margin: 25px 0;
+}
+
+/* Khối các nút hành động hành chính */
+.form-submit-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* Nút Cập nhật màu Vàng Cam */
+.btn-amz-submit {
+    background-color: #ffd814;
+    border: 1px solid #fcd200;
+    color: #0f1111;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(213,217,217,.5);
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+    .btn-amz-submit:hover {
+        background-color: #f7ca00;
+        border-color: #f2c200;
+    }
+
+/* Nút Hủy màu Trắng Xám nhạt */
+.btn-amz-cancel {
+    background-color: #ffffff;
+    border: 1px solid #d5d9d9;
+    color: #0f1111;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(213,217,217,.3);
+    text-align: center;
+}
+
+    .btn-amz-cancel:hover {
+        background-color: #f7fafa;
+        border-color: #c8cbcb;
+    }
+/* ================= AMAZON WARNING / DELETE PANEL SYSTEM ================= */
+
+.amazon-delete-container {
+    max-width: 650px; /* Bóp nhỏ khung lại giống một hộp thoại cảnh báo */
+    margin: 60px auto;
+    padding: 0 20px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Khung panel chính với viền đỏ cảnh báo nhạt */
+.delete-card-panel {
+    background-color: #ffffff;
+    border: 1px solid #d5d9d9;
+    border-top: 4px solid #ba0933; /* Thanh đỏ nhấn mạnh cảnh báo trên cùng */
+    border-radius: 8px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+/* Phần header cảnh báo */
+.delete-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.warning-icon {
+    font-size: 24px;
+    color: #c45500; /* Màu cam cảnh báo nguy hiểm */
+    font-weight: bold;
+}
+
+.delete-panel-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #0f1111;
+    margin: 0;
+}
+
+/* Đoạn văn bản cảnh báo */
+.delete-warning-text {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+    .delete-warning-text strong {
+        color: #ba0933;
+    }
+
+/* Khối hiển thị thông tin sản phẩm thu nhỏ */
+.delete-product-summary {
+    display: flex;
+    gap: 20px;
+    background-color: #f7f9fa; /* Nền xám nhạt làm nổi bật sản phẩm */
+    border: 1px solid #e7e7e7;
+    border-radius: 6px;
+    padding: 15px;
+    align-items: center;
+}
+
+.summary-image {
+    width: 80px;
+    height: 80px;
+    background: #fff;
+    border: 1px solid #d5d9d9;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+    .summary-image img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+.no-img-box {
+    font-size: 11px;
+    color: #767676;
+}
+
+.summary-info .product-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f1111;
+    margin: 0 0 6px 0;
+}
+
+.summary-info .product-price {
+    font-size: 14px;
+    color: #565959;
+    margin-bottom: 4px;
+}
+
+    .summary-info .product-price span {
+        color: #b12704;
+        font-weight: 700;
+    }
+
+.summary-info .product-category {
+    font-size: 13px;
+    color: #565959;
+}
+
+    .summary-info .product-category span {
+        color: #007185;
+        font-weight: 500;
+    }
+
+.delete-divider {
+    border: 0;
+    border-top: 1px solid #e7e7e7;
+    margin: 20px 0;
+}
+
+/* Cụm nút thao tác xử lý form */
+.form-submit-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end; /* Đẩy các nút về bên phải */
+}
+
+/* Nút xác nhận xóa (Màu Đỏ đô Amazon cảnh báo) */
+.btn-amz-danger-confirm {
+    background-color: #ba0933;
+    border: 1px solid #a3082c;
+    color: #ffffff;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+    .btn-amz-danger-confirm:hover {
+        background-color: #99082a;
+        border-color: #800622;
+    }
+
+/* Nút Hủy bỏ quay lại (Màu Trắng Xám - To hơn để kích thích người dùng bấm khi phân vân) */
+.btn-amz-cancel-back {
+    background-color: #ffffff;
+    border: 1px solid #d5d9d9;
+    color: #0f1111;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(213,217,217,.3);
+    text-align: center;
+    transition: background 0.1s;
+}
+
+    .btn-amz-cancel-back:hover {
+        background-color: #f7fafa;
+        border-color: #c8cbcb;
+    }
+/* ================= TWO-COLUMN SHOPPING LAYOUT WITH SIDEBAR ================= */
+
+/* Cấu trúc Flexbox chia đôi màn hình lớn */
+.amazon-feed-container {
+    max-width: 1500px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 30px; /* Khoảng cách giữa Sidebar và Lưới sản phẩm */
+    align-items: flex-start;
+}
+
+/* THIẾT KẾ SIDEBAR BÊN TRÁI */
+.amazon-sidebar {
+    width: 260px;
+    flex-shrink: 0; /* Giữ cố định bề rộng, không bị bóp méo */
+    background-color: transparent;
+    padding-right: 15px;
+}
+
+.sidebar-section {
+    margin-bottom: 25px;
+}
+
+.sidebar-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f1111;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .filter-category-list li {
+        margin-bottom: 8px;
+    }
+
+/* Các đường link lọc danh mục */
+.filter-item {
+    font-size: 14px;
+    color: #111111;
+    text-decoration: none;
+    display: block;
+    padding: 4px 0;
+    transition: color 0.1s;
+}
+
+    .filter-item .bullet {
+        color: #ccc;
+        margin-right: 4px;
+        font-size: 10px;
+    }
+
+    .filter-item:hover {
+        color: #c45500; /* Đổi sang màu cam khi hover */
+    }
+
+    /* Khi danh mục đó đang được click chọn */
+    .filter-item.active {
+        font-weight: 700;
+        color: #c45500;
+    }
+
+        .filter-item.active .bullet {
+            color: #c45500;
+        }
+
+.sidebar-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #0f1111;
+    cursor: pointer;
+}
+
+/* THIẾT KẾ KHU VỰC CHÍNH BÊN PHẢI */
+.amazon-main-content {
+    flex-grow: 1; /* Chiếm toàn bộ phần không gian còn lại */
+}
+
+/* Thanh tiêu đề đỉnh lưới sản phẩm */
+.feed-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+    .feed-header-bar .feed-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0;
+        border: none;
+        padding: 0;
+    }
+
+.products-count {
+    font-size: 14px;
+    color: #565959;
+}
+
+/* Responsive mượt mà: nếu màn hình nhỏ (Mobile) -> tự động xếp dọc */
+@media (max-width: 768px) {
+    .amazon-feed-container {
+        flex-direction: column;
+    }
+
+    .amazon-sidebar {
+        width: 100%;
+        padding-right: 0;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 15px;
+    }
+}

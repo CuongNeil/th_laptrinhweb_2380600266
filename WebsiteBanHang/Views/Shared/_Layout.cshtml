@@ -1,0 +1,338 @@
+﻿@using WebsiteBanHang.Helpers
+@{
+    var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebsiteBanHang</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebsiteBanHang.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* Tối ưu hóa giao diện nền tảng */
+        body {
+            background-color: #f7f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Nâng cấp độ mượt của Header */
+        .custom-navbar {
+            padding: 0.75rem 0;
+            background: #ffffff !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+        }
+
+        .navbar-brand-custom {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(45deg, #ee4d2d, #ff7337);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Thanh tìm kiếm phong cách thương mại điện tử */
+        .search-box-wrapper {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .search-input-custom {
+            border-radius: 20px 0 0 20px !important;
+            border: 2px solid #ee4d2d;
+            padding-left: 1rem;
+        }
+
+            .search-input-custom:focus {
+                box-shadow: none;
+                border-color: #ee4d2d;
+            }
+
+        .search-btn-custom {
+            border-radius: 0 20px 20px 0 !important;
+            background-color: #ee4d2d !important;
+            border: 2px solid #ee4d2d;
+            color: white !important;
+            padding: 0 1.25rem;
+        }
+
+            .search-btn-custom:hover {
+                background-color: #d43c1f !important;
+                border-color: #d43c1f;
+            }
+
+        /* Menu điều hướng */
+        .nav-link-custom {
+            font-weight: 500;
+            color: #333333 !important;
+            padding: 0.5rem 1rem !important;
+            transition: color 0.2s ease;
+        }
+
+            .nav-link-custom:hover {
+                color: #ee4d2d !important;
+            }
+
+        /* Nút giỏ hàng cao cấp */
+        .cart-btn-wrapper {
+            position: relative;
+            background-color: #fdeee2;
+            padding: 0.5rem 1.1rem;
+            border-radius: 50px;
+            transition: all 0.2s ease;
+        }
+
+            .cart-btn-wrapper:hover {
+                background-color: #fcd8bd;
+            }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -3px;
+            background-color: #ee4d2d;
+            color: white;
+            border: 2px solid #ffffff;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Hiệu ứng footer */
+        .text-muted-hover {
+            color: #6c757d;
+            transition: color 0.15s ease-in-out;
+        }
+
+            .text-muted-hover:hover {
+                color: #ee4d2d !important;
+            }
+
+        .hover-social {
+            transition: transform 0.2s ease-in-out;
+        }
+
+            .hover-social:hover {
+                transform: scale(1.2);
+            }
+        /* Màu sắc mặc định cho Menu */
+        .nav-link-custom {
+            font-weight: 500;
+            color: #333333 !important;
+            padding: 0.5rem 1rem !important;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+            /* Hiệu ứng khi đang ở chính trang đó (Active) hoặc khi rê chuột qua (Hover) */
+            .nav-link-custom:hover,
+            .nav-link-custom.active-menu {
+                color: #ee4d2d !important; /* Đổi chữ sang màu cam nổi bật */
+                font-weight: 600;
+            }
+
+                /* Thêm đường gạch chân nhỏ tinh tế phía dưới mục đang chọn */
+                .nav-link-custom.active-menu::after {
+                    content: "";
+                    position: absolute;
+                    bottom: 0;
+                    left: 1rem;
+                    right: 1rem;
+                    height: 3px;
+                    background-color: #ee4d2d;
+                    border-radius: 2px;
+                }
+
+        /* Định dạng hover riêng cho dropdown menuitem */
+        .dropdown-item-custom {
+            transition: all 0.2s;
+        }
+
+            .dropdown-item-custom:hover {
+                background-color: #fdeee2 !important;
+                color: #ee4d2d !important;
+            }
+    </style>
+</head>
+<body>
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom custom-navbar">
+            <div class="container">
+                <a class="navbar-brand navbar-brand-custom" asp-area="" asp-controller="Product" asp-action="Index">
+                    <i class="bi bi-bag-heart-fill me-1"></i>ShopViet
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom @(currentController == "Product" ? "active-menu" : "")"
+                               asp-controller="Product" asp-action="Index">Sản phẩm</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom @(currentAction == "News" ? "active-menu" : "")"
+                               asp-controller="Home" asp-action="News">Chính sách</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom @(currentAction == "Contact" ? "active-menu" : "")"
+                               asp-controller="Home" asp-action="Contact">Liên hệ</a>
+                        </li>
+                    </ul>
+
+                    <div class="search-box-wrapper mx-lg-auto my-2 my-lg-0 px-2">
+                        <form asp-controller="Product" asp-action="Index" method="get" class="input-group input-group-sm">
+                            <input type="text" name="searchString" value="@ViewBag.CurrentSearchString" class="form-control search-input-custom py-2" placeholder="Tìm sản phẩm, thương hiệu mong muốn..." aria-label="Search">
+                            <button class="btn search-btn-custom" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto align-items-center gap-3">
+                        <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-danger position-relative rounded-pill px-3 py-2 border-0 bg-light shadow-sm text-decoration-none d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-cart3 fs-5 text-danger"></i>
+                            <span class="text-dark fw-semibold small">Giỏ hàng</span>
+
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white fw-bold shadow-sm" style="font-size: 0.75rem; padding: 0.35em 0.65em;">
+                                @{
+                                    var sessionCart = Context.Session.GetObjectFromJson<List<WebsiteBanHang.Models.CartItem>>("ShopeeCart");
+                                    int totalItems = sessionCart?.Sum(x => x.Quantity) ?? 0;
+                                }
+                                @totalItems
+                            </span>
+                        </a>
+
+                        @if (!string.IsNullOrEmpty(Context.Session.GetString("UserEmail")))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark small fw-semibold d-flex align-items-center gap-1 bg-light px-3 py-2 rounded-pill shadow-sm" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-circle text-danger fs-5"></i> @Context.Session.GetString("UserEmail")
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end border-0 shadow rounded-3 p-2 small mt-2" aria-labelledby="userDropdown" style="min-width: 200px;">
+                                    <li>
+                                        <a class="dropdown-item dropdown-item-custom py-2 rounded-2 text-dark" asp-controller="Order" asp-action="History">
+                                            <i class="bi bi-clock-history text-muted me-2"></i>Lịch sử đơn hàng
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item dropdown-item-custom py-2 rounded-2 text-dark" href="#">
+                                            <i class="bi bi-gear text-muted me-2"></i>Cài đặt tài khoản
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider bg-light"></li>
+                                    <li>
+                                        <a class="dropdown-item dropdown-item-custom py-2 rounded-2 text-danger fw-medium" asp-controller="Account" asp-action="Logout">
+                                            <i class="bi bi-box-arrow-right me-2"></i>Đăng xuất
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-danger text-white fw-bold small px-4 py-2 rounded-pill shadow-sm" asp-controller="Account" asp-action="Login" style="background: linear-gradient(45deg, #ee4d2d, #ff7337); border: none;">
+                                    <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="bg-white border-top text-dark pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-xl-3 col-md-6">
+                    <h6 class="fw-bold text-uppercase mb-3 tracking-wide text-secondary" style="font-size: 0.85rem;">Chăm sóc khách hàng</h6>
+                    <ul class="list-unstyled small d-grid gap-2">
+                        <li><a href="#" class="text-decoration-none text-muted-hover">Trung Tâm Trợ Giúp</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted-hover">Hướng Dẫn Mua Hàng</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted-hover">Chính Sách Vận Chuyển</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted-hover">Trả Hàng & Hoàn Tiền</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <h6 class="fw-bold text-uppercase mb-3 tracking-wide text-secondary" style="font-size: 0.85rem;">Về ShopViet</h6>
+                    <ul class="list-unstyled small d-grid gap-2">
+                        <li><a href="#" class="text-decoration-none text-muted-hover">Giới Thiệu Về Cửa Hàng</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted-hover">Tuyển Dụng</a></li>
+                        <li><a asp-controller="Home" asp-action="Privacy" class="text-decoration-none text-muted-hover">Chính Sách Bảo Mật</a></li>
+                        <li><a href="#" class="text-decoration-none text-muted-hover">Kênh Người Bán</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <h6 class="fw-bold text-uppercase mb-3 tracking-wide text-secondary" style="font-size: 0.85rem;">Thanh toán & Vận chuyển</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-light text-dark border p-2 fs-6"><i class="bi bi-credit-card-2-front text-primary me-1"></i> Visa</span>
+                        <span class="badge bg-light text-dark border p-2 fs-6"><i class="bi bi-wallet2 text-success me-1"></i> COD</span>
+                        <span class="badge bg-light text-dark border p-2 fs-6"><i class="bi bi-qr-code text-danger me-1"></i> QR Pay</span>
+                    </div>
+                    <h6 class="fw-bold text-uppercase mb-2 tracking-wide text-secondary" style="font-size: 0.8rem;">Đơn vị vận chuyển</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-light text-muted border p-2">Fast Delivery</span>
+                        <span class="badge bg-light text-muted border p-2">Ninja Van</span>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <h6 class="fw-bold text-uppercase mb-3 tracking-wide text-secondary" style="font-size: 0.85rem;">Theo dõi chúng tôi</h6>
+                    <div class="d-flex gap-3 mb-3">
+                        <a href="#" class="text-primary fs-4 hover-social"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-danger fs-4 hover-social"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-info fs-4 hover-social"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-dark fs-4 hover-social"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                    <h6 class="fw-bold text-uppercase mb-2 tracking-wide text-secondary" style="font-size: 0.8rem;">Tải ứng dụng</h6>
+                    <div class="d-flex gap-2">
+                        <div class="border rounded p-1 bg-light" style="width: 65px; height: 65px;">
+                            <i class="bi bi-qr-code-scan fs-1 text-dark d-flex justify-content-center align-items-center h-100"></i>
+                        </div>
+                        <div class="d-flex flex-column justify-content-between">
+                            <button class="btn btn-sm btn-dark py-0 px-2 font-monospace" style="font-size: 0.65rem;"><i class="bi bi-apple me-1"></i>App Store</button>
+                            <button class="btn btn-sm btn-dark py-0 px-2 font-monospace" style="font-size: 0.65rem;"><i class="bi bi-play-btn-fill me-1"></i>Google Play</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="text-muted my-4">
+
+            <div class="row align-items-center small text-secondary">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    &copy; 2026 - <strong>ShopViet</strong>. Tất cả các quyền được bảo lưu.
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <span class="me-2">Quốc gia & Khu vực:</span>
+                    <a href="#" class="text-decoration-none text-secondary me-2">Việt Nam</a> |
+                    <a href="#" class="text-decoration-none text-secondary me-2 ms-2">Singapore</a> |
+                    <a href="#" class="text-decoration-none text-secondary ms-2">Thái Lan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

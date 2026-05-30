@@ -1,0 +1,152 @@
+﻿@{
+    ViewData["Title"] = "Thanh toán đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Nhận danh sách sản phẩm thật và tổng tiền từ Controller gửi sang
+    var cartItems = ViewBag.CartItems as List<WebsiteBanHang.Models.CartItem> ?? new List<WebsiteBanHang.Models.CartItem>();
+    decimal totalAmount = ViewBag.TotalAmount != null ? Convert.ToDecimal(ViewBag.TotalAmount) : 0;
+}
+
+<div class="container my-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <h4 class="fw-bold text-dark mb-4"><i class="bi bi-geo-alt text-danger me-2"></i>Thông tin giao hàng</h4>
+
+                <form asp-controller="Order" asp-action="ProcessCheckout" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label small fw-medium text-secondary">Họ và tên người nhận</label>
+                            <input type="text" name="fullName" class="form-control bg-light border-0 py-2.5 rounded-3" placeholder="Ví dụ: Nguyễn Văn A" required>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label small fw-medium text-secondary">Số điện thoại</label>
+                            <input type="tel" name="phoneNumber" class="form-control bg-light border-0 py-2.5 rounded-3" placeholder="Ví dụ: 0912345678" required>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label small fw-medium text-secondary">Địa chỉ nhận hàng chi tiết</label>
+                            <input type="text" name="address" class="form-control bg-light border-0 py-2.5 rounded-3" placeholder="Số nhà, tên đường, phường/xã, quận/huyện..." required>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label small fw-medium text-secondary">Ghi chú đơn hàng (Tùy chọn)</label>
+                            <textarea name="note" class="form-control bg-light border-0 py-2 rounded-3" rows="3" placeholder="Lưu ý cho tài xế giao hàng, thời gian nhận hàng..."></textarea>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold text-dark mt-4 mb-3"><i class="bi bi-credit-card text-danger me-2"></i>Phương thức thanh toán</h5>
+                    <div class="d-flex flex-column gap-2">
+                        <label class="payment-method-card d-flex align-items-center justify-content-between p-3 rounded-3 border bg-white cursor-pointer">
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="radio" name="paymentMethod" value="cod" class="form-check-input text-danger" checked>
+                                <div>
+                                    <span class="d-block fw-semibold small text-dark">Thanh toán khi nhận hàng (COD)</span>
+                                    <span class="text-muted fs-xs">Bạn sẽ thanh toán bằng tiền mặt khi shipper giao hàng tới nơi.</span>
+                                </div>
+                            </div>
+                            <i class="bi bi-truck fs-4 text-secondary"></i>
+                        </label>
+
+                        <label class="payment-method-card d-flex align-items-center justify-content-between p-3 rounded-3 border bg-white cursor-pointer">
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="radio" name="paymentMethod" value="bank" class="form-check-input text-danger">
+                                <div>
+                                    <span class="d-block fw-semibold small text-dark">Chuyển khoản ngân hàng (Qua mã QR)</span>
+                                    <span class="text-muted fs-xs">Hệ thống sẽ hiển thị mã QR kèm nội dung chuyển khoản tự động ở bước sau.</span>
+                                </div>
+                            </div>
+                            <i class="bi bi-qr-code-scan fs-4 text-secondary"></i>
+                        </label>
+                    </div>
+
+                    <button type="submit" id="btnSubmitOrder" class="d-none"></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 sticky-top" style="top: 90px;">
+                <h5 class="fw-bold text-dark border-bottom pb-3 mb-3">Đơn hàng của bạn (@cartItems.Sum(x => x.Quantity) sản phẩm)</h5>
+
+                <div class="order-items-list mb-3" style="max-height: 240px; overflow-y: auto;">
+                    @foreach (var item in cartItems)
+                    {
+                        <div class="d-flex align-items-center justify-content-between py-2 border-bottom border-light">
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="@item.ImageUrl" alt="@item.ProductName" class="rounded border" style="width: 50px; height: 50px; object-fit: cover;" />
+                                <div>
+                                    <span class="d-block text-dark fw-medium small text-truncate" style="max-width: 200px;">@item.ProductName</span>
+                                    <span class="text-muted fs-xs">Số lượng: @item.Quantity</span>
+                                </div>
+                            </div>
+                            <span class="text-dark fw-semibold small">@((item.Price * item.Quantity).ToString("#,##0")) đ</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="d-flex justify-content-between mb-2 text-secondary small">
+                    <span>Tạm tính giỏ hàng:</span>
+                    <span class="text-dark fw-medium">@totalAmount.ToString("#,##0") đ</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 text-secondary small">
+                    <span>Phí vận chuyển toàn quốc:</span>
+                    <span class="text-success fw-medium"><i class="bi bi-lightning-fill"></i> Miễn phí</span>
+                </div>
+
+                <hr class="text-muted">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="fw-bold text-dark">Tổng tiền cần thanh toán:</span>
+                    <span class="text-danger fw-bold fs-4">@totalAmount.ToString("#,##0") đ</span>
+                </div>
+
+                <button type="button" onclick="document.getElementById('btnSubmitOrder').click();" class="btn btn-danger btn-lg w-100 py-3 fw-bold shadow-sm rounded-3 tracking-wide text-uppercase fs-6" style="background: linear-gradient(45deg, #ee4d2d, #ff5722); border: none;">
+                    <i class="bi bi-check-circle-fill me-2"></i> Xác nhận đặt hàng
+                </button>
+
+                <div class="text-center mt-3 fs-xs text-muted">
+                    Bằng việc bấm đặt hàng, bạn đồng ý tuân thủ các quy chế hoạt động và chính sách bảo mật mua sắm của ShopViet.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f7f9fa;
+    }
+
+    .fs-xs {
+        font-size: 0.75rem;
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+    }
+
+    .payment-method-card {
+        transition: all 0.2s ease;
+        border-color: #edf1f3 !important;
+    }
+
+        .payment-method-card:hover {
+            background-color: #fff8f6 !important;
+            border-color: #ee4d2d !important;
+        }
+
+    input[type="radio"]:checked + div {
+        color: #ee4d2d;
+    }
+    /* Đẹp hóa thanh cuộn danh sách hàng */
+    .order-items-list::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .order-items-list::-webkit-scrollbar-thumb {
+        background: #ced4da;
+        border-radius: 10px;
+    }
+</style>

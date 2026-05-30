@@ -1,0 +1,95 @@
+﻿@model WebsiteBanHang.Models.Product
+
+<div class="amazon-details-container">
+    <div class="details-breadcrumb">
+        <a asp-action="Index">← Quay lại danh sách sản phẩm</a>
+    </div>
+
+    <div class="product-details-layout">
+        <div class="details-image-column">
+            <div class="main-image-card">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.Name" id="productMainImage" />
+                }
+                else
+                {
+                    <div class="no-image-placeholder">Không có hình ảnh</div>
+                }
+            </div>
+        </div>
+
+        <div class="details-info-column">
+            <h1 class="details-product-title">@Model.Name</h1>
+
+            @if (Model.Category != null)
+            {
+                <div class="details-category">
+                    Danh mục: <span>@Model.Category.Name</span>
+                </div>
+            }
+
+            <hr class="divider" />
+
+            <div class="details-price-block">
+                <span class="price-label">Giá bán:</span>
+                <span class="price-amount">@string.Format("{0:N0}", Model.Price)</span><span class="price-currency">đ</span>
+            </div>
+
+            <div class="trust-badges">
+                <p class="badge-item">✓ <span>Giao hàng miễn phí:</span> Nhận hàng trong 2-3 ngày làm việc.</p>
+                <p class="badge-item">✓ <span>Bảo mật:</span> Giao dịch an toàn và bảo mật thông tin.</p>
+                <p class="badge-item">✓ <span>Đổi trả:</span> Hỗ trợ đổi trả trong vòng 7 ngày nếu có lỗi.</p>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="details-description-block">
+                <h3>Đặc điểm nổi bật</h3>
+                <p>@Model.Description</p>
+            </div>
+
+            <hr class="divider" />
+
+            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="details-action-buttons">
+                <input type="hidden" name="productId" value="@Model.Id" />
+
+                <div class="quantity-selector mb-4 d-flex align-items-center gap-2">
+                    <label class="form-label mb-0" style="font-size: 14px; color: #565959; font-weight: bold; flex-shrink: 0;">Số lượng:</label>
+
+                    <div class="input-group quantity-box-wrapper" style="width: 140px; height: 35px; display: flex;">
+                        <button class="btn btn-outline-secondary btn-minus-qty" type="button" onclick="changeQuantity(-1)" style="width: 40px; flex-shrink: 0;">
+                            −
+                        </button>
+
+                        <input type="number" name="quantity" id="quantity" class="form-control text-center input-qty-value"
+                               value="1" min="1" readonly
+                               style="font-weight: 600; font-size: 15px; border-color: #ced4da; flex-grow: 1; min-width: 0; padding: 0 4px;" />
+
+                        <button class="btn btn-outline-secondary btn-plus-qty" type="button" onclick="changeQuantity(1)" style="width: 40px; flex-shrink: 0;">
+                            +
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-buy-now">Thêm vào giỏ hàng</button>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        function changeQuantity(amount) {
+            const qtyInput = document.getElementById('quantity');
+            let currentQty = parseInt(qtyInput.value) || 1;
+
+            currentQty += amount;
+
+            if (currentQty < 1) {
+                currentQty = 1;
+            }
+
+            qtyInput.value = currentQty;
+        }
+    </script>
+}

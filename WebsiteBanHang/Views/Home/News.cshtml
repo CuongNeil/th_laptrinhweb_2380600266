@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Chính sách giao hàng & nhận hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    string dateUpdated = "2026"; // Đồng bộ mốc thời gian hệ thống
+    string hotline = "1900.XXXX";
+}
+
+<div class="container my-5" style="max-width: 850px;">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-transparent p-0 small">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted">Trang chủ</a></li>
+            <li class="breadcrumb-item active text-danger" aria-current="page">Chính sách giao hàng</li>
+        </ol>
+    </nav>
+
+    <h1 class="fw-bold text-dark mb-3 lh-sm" style="font-size: 2.2rem;">Chính Sách Giao Hàng & Nhận Hàng</h1>
+
+    <div class="d-flex align-items-center gap-3 text-secondary small pb-3 mb-4 border-bottom">
+        <span class="badge bg-danger-subtle text-danger px-2.5 py-1">Chính sách bảo vệ khách hàng</span>
+        <span><i class="bi bi-clock me-1"></i> Áp dụng từ năm: <strong>@dateUpdated</strong></span>
+        <span><i class="bi bi-telephone me-1"></i> Hotline hỗ trợ: <strong>@hotline</strong></span>
+    </div>
+
+    <div class="article-content text-dark fs-5 lh-lg" style="text-align: justify; font-family: 'Segoe UI', system-ui, sans-serif;">
+
+        <p class="fw-bold">Nhằm mang lại trải nghiệm mua sắm trọn vẹn và an tâm nhất, ShopViet áp dụng chính sách giao hàng toàn quốc với quy trình kiểm toán nghiêm ngặt và nhiều ưu đãi vận chuyển hấp dẫn.</p>
+
+        <h4 class="fw-bold mt-4 mb-2 text-dark"><i class="bi bi-geo-alt-fill text-danger me-2"></i>1. Phạm vi và Đối tác vận chuyển</h4>
+        <p>ShopViet hỗ trợ giao hàng tận nơi tới <strong>63 tỉnh thành</strong> trên toàn lãnh thổ Việt Nam. Chúng tôi hợp tác với các đơn vị vận chuyển uy tín hàng đầu như: <em>Giao Hàng Nhanh (GHN), Viettel Post, J&T Express, và GrabExpress (đối với các đơn hỏa tốc nội thành).</em></p>
+
+        <h4 class="fw-bold mt-4 mb-3 text-dark"><i class="bi bi-cash-coin text-danger me-2"></i>2. Biểu phí vận chuyển và Ưu đãi</h4>
+        <p>Hệ thống tự động tính toán phí vận chuyển dựa trên khoảng cách địa lý và khối lượng sản phẩm:</p>
+
+        <div class="table-responsive my-3 shadow-sm rounded-3">
+            <table class="table table-bordered align-middle mb-0" style="font-size: 0.95rem;">
+                <thead class="table-light text-center">
+                    <tr>
+                        <th style="width: 35%;">Khu vực</th>
+                        <th style="width: 35%;">Giá trị đơn hàng</th>
+                        <th style="width: 30%;">Phí vận chuyển</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="fw-medium text-center">Nội thành (Hà Nội / TP.HCM)</td>
+                        <td>Dưới 150.000đ</td>
+                        <td class="text-center text-danger fw-medium">25.000đ</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-medium text-center">Các tỉnh thành khác</td>
+                        <td>Dưới 150.000đ</td>
+                        <td class="text-center text-danger fw-medium">35.000đ</td>
+                    </tr>
+                    <tr class="table-success text-success fw-bold">
+                        <td class="text-center"><i class="bi bi-lightning-charge-fill"></i> Toàn Quốc</td>
+                        <td>Từ 150.000đ trở lên</td>
+                        <td class="text-center">MIỄN PHÍ (0đ)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4 class="fw-bold mt-4 mb-2 text-dark"><i class="bi bi-speedometer2 text-danger me-2"></i>3. Thời gian giao hàng dự kiến</h4>
+        <ul>
+            <li><strong>Giao hàng Hỏa tốc:</strong> Nhận hàng trong vòng từ 1 đến 2 giờ kể từ khi duyệt đơn (Chỉ áp dụng tại khu vực nội thành Hà Nội và TP.HCM).</li>
+            <li><strong>Khu vực Nội thành:</strong> Thời gian nhận hàng từ 1 đến 2 ngày làm việc.</li>
+            <li><strong>Khu vực Ngoại thành & Tỉnh lỵ:</strong> Thời gian nhận hàng từ 3 đến 5 ngày làm việc tùy vùng sâu vùng xa.</li>
+        </ul>
+        <p class="small text-muted"><em>*Lưu ý: Thời gian giao hàng không tính ngày Chủ nhật và các ngày lễ Tết theo quy định của Nhà nước.</em></p>
+
+        <h4 class="fw-bold mt-4 mb-2 text-dark"><i class="bi bi-box-seam-fill text-danger me-2"></i>4. Chính sách Đồng Kiểm (Xem hàng trước khi nhận)</h4>
+        <p>Để đảm bảo tối đa quyền lợi, ShopViet áp dụng chính sách <strong>ĐỒNG KIỂM</strong> khi nhận hàng. Khi nhân viên giao hàng đến, quý khách vui lòng:</p>
+        <ol>
+            <li>Yêu cầu shipper mở hộp để kiểm tra số lượng, mẫu mã và màu sắc sản phẩm so với đơn hàng đã đặt.</li>
+            <li>Kiểm tra xem sản phẩm có bị móp méo, vỡ hỏng do quá trình vận chuyển hay không.</li>
+        </ol>
+        <p class="bg-light p-3 border-start border-4 border-danger rounded-2 fs-6">
+            <strong>Trường hợp từ chối nhận hàng:</strong> Nếu phát hiện sản phẩm sai lệch hoặc có dấu hiệu hư hỏng vật lý, quý khách hoàn toàn có quyền <strong>từ chối ký nhận</strong> và không phải thanh toán bất kỳ chi phí nào. Hãy liên hệ ngay hotline <strong>@hotline</strong> để được xử lý gửi bù đơn hàng mới.
+        </p>
+
+    </div>
+
+    <div class="mt-5 pt-4 border-top">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-dark rounded-pill px-4 btn-sm">
+            <i class="bi bi-arrow-left me-2"></i>Quay lại mua sắm sản phẩm
+        </a>
+    </div>
+</div>
