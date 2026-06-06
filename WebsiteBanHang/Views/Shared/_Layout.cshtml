@@ -39,8 +39,9 @@
 
         /* Thanh tìm kiếm phong cách thương mại điện tử */
         .search-box-wrapper {
-            max-width: 500px;
+            max-width: 380px; /* Tinh chỉnh nhẹ chiều rộng để tạo không gian trống */
             width: 100%;
+            flex-grow: 1;
         }
 
         .search-input-custom {
@@ -67,86 +68,69 @@
                 border-color: #d43c1f;
             }
 
-        /* Menu điều hướng */
+        /* Menu điều hướng chính */
         .nav-link-custom {
             font-weight: 500;
             color: #333333 !important;
-            padding: 0.5rem 1rem !important;
-            transition: color 0.2s ease;
-        }
-
-            .nav-link-custom:hover {
-                color: #ee4d2d !important;
-            }
-
-        /* Nút giỏ hàng cao cấp */
-        .cart-btn-wrapper {
-            position: relative;
-            background-color: #fdeee2;
-            padding: 0.5rem 1.1rem;
-            border-radius: 50px;
-            transition: all 0.2s ease;
-        }
-
-            .cart-btn-wrapper:hover {
-                background-color: #fcd8bd;
-            }
-
-        .cart-badge {
-            position: absolute;
-            top: -5px;
-            right: -3px;
-            background-color: #ee4d2d;
-            color: white;
-            border: 2px solid #ffffff;
-            font-size: 0.7rem;
-            font-weight: bold;
-        }
-
-        /* Hiệu ứng footer */
-        .text-muted-hover {
-            color: #6c757d;
-            transition: color 0.15s ease-in-out;
-        }
-
-            .text-muted-hover:hover {
-                color: #ee4d2d !important;
-            }
-
-        .hover-social {
-            transition: transform 0.2s ease-in-out;
-        }
-
-            .hover-social:hover {
-                transform: scale(1.2);
-            }
-        /* Màu sắc mặc định cho Menu */
-        .nav-link-custom {
-            font-weight: 500;
-            color: #333333 !important;
-            padding: 0.5rem 1rem !important;
+            padding: 0.5rem 0.8rem !important;
             position: relative;
             transition: all 0.2s ease;
+            white-space: nowrap;
         }
 
-            /* Hiệu ứng khi đang ở chính trang đó (Active) hoặc khi rê chuột qua (Hover) */
             .nav-link-custom:hover,
             .nav-link-custom.active-menu {
-                color: #ee4d2d !important; /* Đổi chữ sang màu cam nổi bật */
+                color: #ee4d2d !important;
                 font-weight: 600;
             }
 
-                /* Thêm đường gạch chân nhỏ tinh tế phía dưới mục đang chọn */
                 .nav-link-custom.active-menu::after {
                     content: "";
                     position: absolute;
                     bottom: 0;
-                    left: 1rem;
-                    right: 1rem;
+                    left: 0.8rem;
+                    right: 0.8rem;
                     height: 3px;
                     background-color: #ee4d2d;
                     border-radius: 2px;
                 }
+
+        /* Nút giỏ hàng đồng bộ thiết kế pill */
+        .cart-btn-luxury {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fdeee2;
+            color: #ee4d2d !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            height: 40px;
+            padding: 0 16px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+            .cart-btn-luxury:hover {
+                background-color: #fcd8bd;
+                transform: translateY(-1px);
+            }
+
+        .cart-badge-luxury {
+            position: absolute;
+            top: -6px;
+            right: -4px;
+            background-color: #ee4d2d;
+            color: white;
+            border: 2px solid #ffffff;
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 0.25em 0.5em;
+            border-radius: 50px;
+            box-shadow: 0 2px 6px rgba(238, 77, 45, 0.3);
+        }
 
         /* Định dạng hover riêng cho dropdown menuitem */
         .dropdown-item-custom {
@@ -162,8 +146,8 @@
 <body>
     <header class="sticky-top">
         <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom custom-navbar">
-            <div class="container">
-                <a class="navbar-brand navbar-brand-custom" asp-area="" asp-controller="Product" asp-action="Index">
+            <div class="container-fluid px-lg-5">
+                <a class="navbar-brand navbar-brand-custom" asp-area="" asp-controller="Home" asp-action="Index">
                     <i class="bi bi-bag-heart-fill me-1"></i>ShopViet
                 </a>
 
@@ -172,10 +156,16 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="navbarContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                    <ul class="navbar-nav mb-2 mb-lg-0 ms-lg-3">
                         <li class="nav-item">
                             <a class="nav-link nav-link-custom @(currentController == "Product" ? "active-menu" : "")"
                                asp-controller="Product" asp-action="Index">Sản phẩm</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom @(currentController == "Category" ? "active-menu" : "")"
+                               asp-area="" asp-controller="Category" asp-action="Index">
+                                <i class="bi bi-tags-fill me-1"></i>Danh mục
+                            </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link nav-link-custom @(currentAction == "News" ? "active-menu" : "")"
@@ -187,7 +177,7 @@
                         </li>
                     </ul>
 
-                    <div class="search-box-wrapper mx-lg-auto my-2 my-lg-0 px-2">
+                    <div class="search-box-wrapper mx-lg-5 my-2 my-lg-0 px-2" style="max-width: 500px;">
                         <form asp-controller="Product" asp-action="Index" method="get" class="input-group input-group-sm">
                             <input type="text" name="searchString" value="@ViewBag.CurrentSearchString" class="form-control search-input-custom py-2" placeholder="Tìm sản phẩm, thương hiệu mong muốn..." aria-label="Search">
                             <button class="btn search-btn-custom" type="submit">
@@ -196,12 +186,11 @@
                         </form>
                     </div>
 
-                    <ul class="navbar-nav ms-auto align-items-center gap-3">
-                        <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-danger position-relative rounded-pill px-3 py-2 border-0 bg-light shadow-sm text-decoration-none d-inline-flex align-items-center gap-2">
-                            <i class="bi bi-cart3 fs-5 text-danger"></i>
-                            <span class="text-dark fw-semibold small">Giỏ hàng</span>
+                    <div class="d-flex align-items-center flex-nowrap gap-3 ms-auto">
+                        <a asp-controller="Cart" asp-action="Index" class="cart-btn-luxury">
+                            <i class="bi bi-cart3 fs-5 me-2"></i> <span class="fw-semibold small">Giỏ hàng</span>
 
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white fw-bold shadow-sm" style="font-size: 0.75rem; padding: 0.35em 0.65em;">
+                            <span class="cart-badge-luxury">
                                 @{
                                     var sessionCart = Context.Session.GetObjectFromJson<List<WebsiteBanHang.Models.CartItem>>("ShopeeCart");
                                     int totalItems = sessionCart?.Sum(x => x.Quantity) ?? 0;
@@ -210,48 +199,15 @@
                             </span>
                         </a>
 
-                        @if (!string.IsNullOrEmpty(Context.Session.GetString("UserEmail")))
-                        {
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle text-dark small fw-semibold d-flex align-items-center gap-1 bg-light px-3 py-2 rounded-pill shadow-sm" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="bi bi-person-circle text-danger fs-5"></i> @Context.Session.GetString("UserEmail")
-                                </a>
-                                <ul class="dropdown-menu dropdown-menu-end border-0 shadow rounded-3 p-2 small mt-2" aria-labelledby="userDropdown" style="min-width: 200px;">
-                                    <li>
-                                        <a class="dropdown-item dropdown-item-custom py-2 rounded-2 text-dark" asp-controller="Order" asp-action="History">
-                                            <i class="bi bi-clock-history text-muted me-2"></i>Lịch sử đơn hàng
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item dropdown-item-custom py-2 rounded-2 text-dark" href="#">
-                                            <i class="bi bi-gear text-muted me-2"></i>Cài đặt tài khoản
-                                        </a>
-                                    </li>
-                                    <li><hr class="dropdown-divider bg-light"></li>
-                                    <li>
-                                        <a class="dropdown-item dropdown-item-custom py-2 rounded-2 text-danger fw-medium" asp-controller="Account" asp-action="Logout">
-                                            <i class="bi bi-box-arrow-right me-2"></i>Đăng xuất
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="btn btn-danger text-white fw-bold small px-4 py-2 rounded-pill shadow-sm" asp-controller="Account" asp-action="Login" style="background: linear-gradient(45deg, #ee4d2d, #ff7337); border: none;">
-                                    <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
-                                </a>
-                            </li>
-                        }
-                    </ul>
+                        <partial name="_LoginPartial" />
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
 
     <div class="container">
-        <main role="main" class="pb-5">
+        <main role="main" class="pb-5 mt-4">
             @RenderBody()
         </main>
     </div>

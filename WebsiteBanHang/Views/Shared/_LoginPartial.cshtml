@@ -1,0 +1,115 @@
+﻿@using Microsoft.AspNetCore.Identity
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<style>
+    /* CSS tùy biến cho cụm Đăng nhập / Tài khoản phong cách Luxury */
+    .identity-nav-item {
+        display: flex;
+        align-items: center;
+    }
+
+    /* Nút Đăng nhập / Đăng ký khi chưa vào tài khoản */
+    .btn-luxury-outline {
+        border: 1px solid #e0e0e0;
+        color: #444444 !important;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 8px 20px;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+        .btn-luxury-outline:hover {
+            border-color: #111111;
+            background-color: #111111;
+            color: #ffffff !important;
+        }
+
+    .btn-luxury-solid {
+        background-color: #ee4d2d;
+        color: #ffffff !important;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 8px 22px;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        box-shadow: 0 4px 10px rgba(238, 77, 45, 0.2);
+    }
+
+        .btn-luxury-solid:hover {
+            background-color: #ff7337;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(238, 77, 45, 0.3);
+        }
+
+    /* Thẻ hiển thị thông tin tài khoản khi đã đăng nhập thành công */
+    .account-badge {
+        background: #f8f9fa;
+        border: 1px solid #eaeaea;
+        color: #1a1a1a !important;
+        font-weight: 600;
+        font-size: 0.88rem;
+        padding: 8px 18px;
+        border-radius: 50px;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .account-badge:hover {
+            background: #f1f1f1;
+            border-color: #d1d1d1;
+        }
+
+    /* Nút đăng xuất tinh tế */
+    .btn-luxury-logout {
+        color: #777777 !important;
+        font-weight: 500;
+        font-size: 0.88rem;
+        padding: 8px 15px;
+        border: none;
+        background: none;
+        transition: color 0.2s;
+    }
+
+        .btn-luxury-logout:hover {
+            color: #dc3545 !important; /* Đổi màu đỏ nhẹ khi rê chuột vào nút đăng xuất */
+        }
+</style>
+
+<ul class="navbar-nav align-items-center gap-2">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item identity-nav-item">
+            <a id="manage" class="account-badge shadow-sm" asp-area="Identity" asp-page="/Account/Manage/Index" title="Quản lý tài khoản cá nhân">
+                <i class="bi bi-person-circle me-2 text-dark fs-6"></i>
+                Xin chào, @(UserManager.GetUserName(User)?.Split('@')[0])!
+            </a>
+        </li>
+        <li class="nav-item identity-nav-item">
+            <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button id="logout" type="submit" class="btn-luxury-logout">
+                    <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item identity-nav-item">
+            <a class="btn-luxury-outline" id="register" asp-area="Identity" asp-page="/Account/Register">
+                <i class="bi bi-person-plus me-1"></i> Đăng ký
+            </a>
+        </li>
+        <li class="nav-item identity-nav-item">
+            <a class="btn-luxury-solid" id="login" asp-area="Identity" asp-page="/Account/Login">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
+            </a>
+        </li>
+    }
+</ul>

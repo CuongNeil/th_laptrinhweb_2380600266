@@ -1,0 +1,99 @@
+﻿@{
+    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout != null)
+    {
+        Layout = parentLayout.ToString();
+    }
+    else
+    {
+        Layout = "/Views/Shared/_Layout.cshtml"; // Kết nối trực tiếp với Layout chính của Website
+    }
+}
+
+<style>
+    /* Toàn bộ khung Card trắng Bo góc bao bọc khu vực quản lý */
+    .account-manage-card {
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.04);
+        border: 1px solid #f1f2f4;
+        padding: 2.5rem;
+        margin-top: 3rem;
+        margin-bottom: 4rem;
+    }
+
+    /* Tân trang lại cặp tiêu đề mặc định bằng Tiếng Việt */
+    .manage-main-title {
+        font-weight: 800;
+        color: #222222;
+        font-size: 1.6rem;
+        letter-spacing: -0.5px;
+    }
+
+    .manage-sub-title {
+        color: #777777;
+        font-size: 0.9rem;
+    }
+
+    /* Ép đồng bộ tất cả các nút bấm Submit (Primary) của trang con sang màu ShopViet */
+    .account-manage-card .btn-primary {
+        background: linear-gradient(45deg, #ee4d2d, #ff6037) !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 12px 28px !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        transition: all 0.25s ease !important;
+        box-shadow: 0 4px 15px rgba(238, 77, 45, 0.2) !important;
+    }
+
+        .account-manage-card .btn-primary:hover {
+            background: linear-gradient(45deg, #f05437, #ff6e47) !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 6px 20px rgba(238, 77, 45, 0.3) !important;
+        }
+
+    /* Ép đồng bộ tất cả các Input của trang con sang kiểu Luxury bo góc */
+    .account-manage-card .form-control {
+        border: 1.5px solid #eaeaea !important;
+        border-radius: 12px !important;
+        height: 56px !important;
+        font-size: 0.95rem !important;
+        transition: all 0.2s ease !important;
+    }
+
+        .account-manage-card .form-control:focus {
+            border-color: #ee4d2d !important;
+            box-shadow: 0 0 0 4px rgba(238, 77, 45, 0.1) !important;
+        }
+
+    /* Đổi màu nhãn Floating Label của các trang con */
+    .account-manage-card .form-floating > .form-control:focus ~ label,
+    .account-manage-card .form-floating > .form-control:not(:placeholder-shown) ~ label {
+        color: #ee4d2d !important;
+    }
+</style>
+
+<div class="container">
+    <div class="account-manage-card">
+        <div class="mb-4 border-bottom pb-3">
+            <h1 class="manage-main-title mb-1">Cài đặt tài khoản</h1>
+            <p class="manage-sub-title m-0">Quản lý thông tin hồ sơ, thay đổi tùy chọn và thiết lập các tính năng bảo mật</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-4">
+                <partial name="_ManageNav" />
+            </div>
+
+            <div class="col-lg-9 col-md-8" style="border-left: 1px solid #f1f2f4;">
+                <div class="ps-md-4">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

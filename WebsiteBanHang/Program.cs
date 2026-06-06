@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using WebsiteBanHang.Models;
 using WebsiteBanHang.Repositories;
@@ -8,11 +9,24 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<WebBHDbContext> (options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("WebBH")));
 
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+.AddDefaultTokenProviders()
+.AddDefaultUI()
+.AddEntityFrameworkStores<WebBHDbContext>();
+
+builder.Services.ConfigureApplicationCookie(options => {
+    options.LoginPath = $"/Identity/Account/Login";
+    options.LogoutPath = $"/Identity/Account/Logout";
+    options.LogoutPath = $"/Identity/Account/AccessDenied";
+});
+
+builder.Services.AddRazorPages();
+
 builder.Services.AddDistributedMemoryCache();
 
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(30); // Gi? hàng t? xóa sau 30 phút r?nh
+    options.IdleTimeout = TimeSpan.FromMinutes(30); // Gi? hï¿½ng t? xï¿½a sau 30 phï¿½t r?nh
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
@@ -21,7 +35,11 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<IProductRepository, EFProductRepository>();
 builder.Services.AddScoped<ICategoryRepository, EFCategoryRepository>();
-
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.ExpireTimeSpan = TimeSpan.FromDays(7);
+    options.SlidingExpiration = true;
+});
 var app = builder.Build();
 app.UseSession();
 app.UseStaticFiles();
@@ -34,11 +52,17 @@ if (!app.Environment.IsDevelopment())
 app.UseStaticFiles();
 
 app.UseRouting();
-
+app.UseAuthentication();
 app.UseAuthorization();
-
-app.MapControllerRoute(
+app.MapRazorPages();
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllerRoute(
+    name: "Admin",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+    endpoints.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Product}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+});
 
 app.Run();

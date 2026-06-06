@@ -1,0 +1,148 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<style>
+    /* Sử dụng chung Style với trang Login để đảm bảo tính đồng bộ */
+    .register-container {
+        max-width: 480px;
+        margin: 3rem auto;
+        background: #ffffff;
+        padding: 2.5rem;
+        border-radius: 24px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f1f2f4;
+    }
+
+    .reg-title {
+        font-weight: 800;
+        color: #222222;
+        font-size: 1.7rem;
+    }
+
+    .form-control-luxury {
+        border: 1.5px solid #eaeaea !important;
+        border-radius: 12px !important;
+        height: 56px !important;
+        transition: all 0.2s ease;
+    }
+
+        .form-control-luxury:focus {
+            border-color: #ee4d2d !important;
+            box-shadow: 0 0 0 4px rgba(238, 77, 45, 0.1) !important;
+        }
+
+    .btn-reg-submit {
+        background: linear-gradient(45deg, #ee4d2d, #ff6037);
+        color: white !important;
+        font-weight: 600;
+        height: 50px;
+        border-radius: 12px;
+        border: none;
+        transition: all 0.25s;
+    }
+
+        .btn-reg-submit:hover {
+            background: linear-gradient(45deg, #f05437, #ff6e47);
+            transform: translateY(-1px);
+        }
+
+    .auth-link {
+        color: #ee4d2d;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .external-login-btn {
+        width: 100%;
+        height: 46px;
+        border-radius: 12px;
+        border: 1px solid #e0e0e0;
+        background: #ffffff;
+        color: #444;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+</style>
+
+<div class="container">
+    <div class="register-container">
+        <div class="text-center mb-4">
+            <h1 class="reg-title">Tạo tài khoản mới</h1>
+            <p class="text-secondary small">Tham gia ShopViet để trải nghiệm mua sắm tuyệt vời</p>
+        </div>
+
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 small" role="alert"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.FullName" class="form-control form-control-luxury" autocomplete="fullname" aria-required="true" placeholder="Họ và Tên" />
+                <label asp-for="Input.FullName" class="text-secondary">Họ và Tên</label>
+                <span asp-validation-for="Input.FullName" class="text-danger small"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" class="form-control form-control-luxury" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                <label asp-for="Input.Email" class="text-secondary">Địa chỉ Email</label>
+                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control form-control-luxury" autocomplete="new-password" aria-required="true" placeholder="Mật khẩu" />
+                <label asp-for="Input.Password" class="text-secondary">Mật khẩu</label>
+                <span asp-validation-for="Input.Password" class="text-danger small"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.ConfirmPassword" class="form-control form-control-luxury" autocomplete="new-password" aria-required="true" placeholder="Nhập lại mật khẩu" />
+                <label asp-for="Input.ConfirmPassword" class="text-secondary">Xác nhận mật khẩu</label>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select asp-for="Input.Role" asp-items="@Model.Input.RoleList" class="form-select form-control-luxury" aria-required="true">
+                    <option disabled selected>Chọn quyền</option>
+                </select>
+                <label asp-for="Input.Role" class="text-secondary">Chọn quyền</label>
+                <span asp-validation-for="Input.Role" class="text-danger small"></span>
+            </div>
+            <button id="registerSubmit" type="submit" class="w-100 btn btn-reg-submit mb-3">
+                <i class="bi bi-person-plus me-2"></i> ĐĂNG KÝ NGAY
+            </button>
+
+            <div class="text-center">
+                <p class="small text-secondary">
+                    Đã có tài khoản? <a asp-page="./Login" class="auth-link">Đăng nhập</a>
+                </p>
+            </div>
+        </form>
+
+        @{
+            if ((Model.ExternalLogins?.Count ?? 0) > 0)
+            {
+                <div class="text-center my-3 position-relative">
+                    <hr class="text-muted">
+                    <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 small text-secondary">Hoặc đăng ký bằng</span>
+                </div>
+                <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                    <div class="d-flex flex-column gap-2">
+                        @foreach (var provider in Model.ExternalLogins!)
+                        {
+                            <button type="submit" class="external-login-btn" name="provider" value="@provider.Name">
+                                <i class="bi bi-@(provider.Name.ToLower() == "google" ? "google text-danger" : "shield-lock")"></i> Đăng ký với @provider.DisplayName
+                            </button>
+                        }
+                    </div>
+                </form>
+            }
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

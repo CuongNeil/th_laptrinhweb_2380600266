@@ -1,0 +1,70 @@
+﻿@model WebsiteBanHang.Models.Product
+
+@{
+    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+                    <h3 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Chỉnh sửa sản phẩm</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Name" class="form-control" placeholder="Tên sản phẩm" />
+                            <label asp-for="Name"><i class="bi bi-tag me-1"></i>Tên sản phẩm</label>
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-floating mb-3">
+                                <input asp-for="Price" class="form-control" placeholder="Giá" />
+                                <label asp-for="Price"><i class="bi bi-currency-dollar me-1"></i>Giá bán</label>
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 form-floating mb-3">
+                                <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId"></select>
+                                <label asp-for="CategoryId"><i class="bi bi-grid me-1"></i>Danh mục</label>
+                                <span asp-validation-for="CategoryId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="ImageUrl" class="form-control" placeholder="URL hình ảnh" />
+                            <label asp-for="ImageUrl"><i class="bi bi-image me-1"></i>URL hình ảnh</label>
+                            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <textarea asp-for="Description" class="form-control" placeholder="Mô tả" style="height: 120px;"></textarea>
+                            <label asp-for="Description"><i class="bi bi-text-paragraph me-1"></i>Mô tả sản phẩm</label>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                                <i class="bi bi-check2-circle me-1"></i>Lưu thay đổi
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill">
+                                <i class="bi bi-arrow-left me-1"></i>Quay lại danh sách
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
