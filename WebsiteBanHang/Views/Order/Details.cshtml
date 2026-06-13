@@ -1,0 +1,178 @@
+﻿@model WebsiteBanHang.Models.Order
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng #" + Model.Id;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Khởi tạo các biến kiểm tra trạng thái tương thích để đổi màu Timeline
+    string currentStatus = Model.Status ?? "Đã xác nhận";
+
+    int step = 1;
+    if (currentStatus == "Đã gửi hàng") step = 2;
+    if (currentStatus == "Đang vận chuyển") step = 3;
+    if (currentStatus == "Đã giao") step = 4;
+}
+
+<div class="container my-5" style="max-width: 850px;">
+    <div class="mb-4">
+        <a asp-action="History" class="text-decoration-none text-secondary small">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại lịch sử mua hàng
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+        <h5 class="fw-bold text-dark mb-4 text-center text-md-start"><i class="bi bi-truck me-2 text-danger"></i>Trạng thái đơn hàng</h5>
+        <div class="horizontal-timeline">
+            <div class="timeline-step @(step >= 1 ? "active" : "")">
+                <div class="timeline-icon">
+                    <i class="bi bi-file-earmark-check-fill"></i>
+                </div>
+                <div class="timeline-text">Đã xác nhận</div>
+            </div>
+            <div class="timeline-step @(step >= 2 ? "active" : "")">
+                <div class="timeline-icon">
+                    <i class="bi bi-box-seam-fill"></i>
+                </div>
+                <div class="timeline-text">Đã gửi hàng</div>
+            </div>
+            <div class="timeline-step @(step >= 3 ? "active" : "")">
+                <div class="timeline-icon">
+                    <i class="bi bi-truck-flatbed"></i>
+                </div>
+                <div class="timeline-text">Đang vận chuyển</div>
+            </div>
+            <div class="timeline-step @(step >= 4 ? "active" : "")">
+                <div class="timeline-icon">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <div class="timeline-text">Đã giao</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <h5 class="fw-bold text-dark mb-3 border-bottom pb-2">Danh sách sản phẩm</h5>
+                <div class="mb-3">
+                    @foreach (var item in Model.OrderDetails)
+                    {
+                        <div class="d-flex align-items-center justify-content-between py-3 border-bottom border-light">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="@item.ImageUrl" alt="@item.ProductName" class="rounded border" style="width: 55px; height: 55px; object-fit: cover;" />
+                                <div>
+                                    <h6 class="text-dark fw-semibold mb-0 small text-truncate" style="max-width: 220px;">@item.ProductName</h6>
+                                    <span class="text-muted fs-xs">Số lượng: @item.Quantity x @item.Price.ToString("#,##0") đ</span>
+                                </div>
+                            </div>
+                            <strong class="text-dark small">@((item.Price * item.Quantity).ToString("#,##0")) đ</strong>
+                        </div>
+                    }
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="fw-bold text-dark">Tổng cộng cần thanh toán:</span>
+                    <span class="text-danger fw-bold fs-4">@Model.TotalAmount.ToString("#,##0") đ</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold text-dark mb-3 border-bottom pb-2">Thông tin nhận hàng</h5>
+                <div class="d-flex flex-column gap-3 small text-secondary">
+                    <div>
+                        <span class="d-block text-muted fs-xs">Người nhận hàng:</span>
+                        <strong class="text-dark text-uppercase">@Model.FullName</strong>
+                    </div>
+                    <div>
+                        <span class="d-block text-muted fs-xs">Số điện thoại:</span>
+                        <strong class="text-dark">@Model.PhoneNumber</strong>
+                    </div>
+                    <div>
+                        <span class="d-block text-muted fs-xs">Địa chỉ giao nhận:</span>
+                        <span class="text-dark fw-medium">@Model.Address</span>
+                    </div>
+                    <div>
+                        <span class="d-block text-muted fs-xs">Hình thức thanh toán:</span>
+                        <span class="badge bg-light border text-dark fw-semibold px-2 py-1 mt-1">@Model.PaymentMethod</span>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.Note))
+                    {
+                        <div>
+                            <span class="d-block text-muted fs-xs">Ghi chú từ khách:</span>
+                            <span class="text-dark italic">"@Model.Note"</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f7f9fa;
+    }
+
+    .fs-xs {
+        font-size: 0.75rem;
+    }
+
+    /* CSS Độc quyền cho Dòng thời gian Timeline nằm ngang */
+    .horizontal-timeline {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin-top: 20px;
+    }
+
+        .horizontal-timeline::before {
+            content: "";
+            position: absolute;
+            top: 25px;
+            left: 5%;
+            right: 5%;
+            height: 4px;
+            background-color: #e2e8f0;
+            z-index: 1;
+        }
+
+    .timeline-step {
+        width: 25%;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .timeline-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #e2e8f0;
+        color: #94a3b8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        font-size: 1.25rem;
+        transition: all 0.3s ease;
+        border: 4px solid #fff;
+    }
+
+    .timeline-text {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #94a3b8;
+        transition: all 0.3s ease;
+    }
+
+    /* Kích hoạt màu sáng khi trạng thái tương ứng được chọn */
+    .timeline-step.active .timeline-icon {
+        background: linear-gradient(45deg, #ee4d2d, #ff5722);
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(238, 77, 45, 0.2);
+    }
+
+    .timeline-step.active .timeline-text {
+        color: #ee4d2d;
+    }
+</style>

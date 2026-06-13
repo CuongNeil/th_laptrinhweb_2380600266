@@ -1,84 +1,602 @@
 ﻿@model IEnumerable<WebsiteBanHang.Models.Order>
 
 @{
-    ViewData["Title"] = "Index";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    var orders = Model?.ToList() ?? new List<WebsiteBanHang.Models.Order>();
+    var totalOrders = orders.Count;
+    var processingCount = orders.Count(o => o.Status == "Đang xử lý");
+    var shippedCount = orders.Count(o => o.Status == "Đã gửi");
+    var deliveredCount = orders.Count(o => o.Status == "Đã giao");
+    var cancelledCount = orders.Count(o => o.Status == "Đã hủy");
 }
 
-<h1>Index</h1>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.CustomerEmail)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.FullName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.PhoneNumber)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Address)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Note)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.PaymentMethod)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TotalAmount)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.OrderDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Status)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.CustomerEmail)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.FullName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PhoneNumber)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Address)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Note)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PaymentMethod)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.TotalAmount)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.OrderDate)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Status)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="receipt-page">
+    <div class="receipt">
+
+        <!-- Header -->
+        <div class="receipt-header">
+            <div class="store-icon"><i class="fas fa-store"></i></div>
+            <h1 class="store-name">QUẢN LÝ ĐƠN HÀNG</h1>
+            <p class="store-sub">WebsiteBanHang &middot; Phiếu tổng hợp đơn hàng</p>
+            <p class="store-date">In lúc: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</p>
+        </div>
+
+        <div class="dashed-divider"></div>
+
+        <!-- Summary -->
+        <div class="receipt-section">
+            <div class="section-title"><i class="fas fa-receipt"></i> Tổng kết</div>
+
+            <div class="line-item">
+                <span>Tổng đơn hàng</span>
+                <span class="leader"></span>
+                <span class="value">@totalOrders</span>
+            </div>
+            <div class="line-item">
+                <span>Đang xử lý</span>
+                <span class="leader"></span>
+                <span class="value">@processingCount</span>
+            </div>
+            <div class="line-item">
+                <span>Đã gửi</span>
+                <span class="leader"></span>
+                <span class="value">@shippedCount</span>
+            </div>
+            <div class="line-item">
+                <span>Đã giao</span>
+                <span class="leader"></span>
+                <span class="value">@deliveredCount</span>
+            </div>
+            <div class="line-item">
+                <span>Đã hủy</span>
+                <span class="leader"></span>
+                <span class="value">@cancelledCount</span>
+            </div>
+
+            <div class="dashed-divider thin"></div>
+
+            <div class="line-item total-line">
+                <span>TỔNG DOANH THU</span>
+                <span class="leader"></span>
+                <span class="value">@ViewBag.TotalRevenue.ToString("#,##0") đ</span>
+            </div>
+        </div>
+
+        <div class="dashed-divider"></div>
+
+        <!-- Chart -->
+        <div class="receipt-section">
+            <div class="section-title"><i class="fas fa-chart-line"></i> Biểu đồ doanh thu</div>
+            <div class="chart-wrap">
+                <canvas id="revenueChart" height="160"></canvas>
+            </div>
+        </div>
+
+        <div class="dashed-divider"></div>
+
+        <!-- Orders -->
+        <div class="receipt-section">
+            <div class="section-title"><i class="fas fa-list"></i> Danh sách đơn hàng</div>
+
+            @if (!orders.Any())
+            {
+                <div class="empty-state">
+                    <i class="fas fa-box-open"></i>
+                    <p>Chưa có đơn hàng nào</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var item in orders)
+                {
+                    <div class="order-row">
+                        <div class="order-row-top">
+                            <span class="order-no">ĐƠN #@item.Id.ToString("D4")</span>
+                            <span class="order-date"><i class="far fa-calendar"></i> @item.OrderDate.ToString("dd/MM/yyyy")</span>
+                        </div>
+                        <div class="order-row-bottom">
+                            <span class="order-customer"><i class="far fa-user"></i> @item.FullName</span>
+
+                            <select class="status-stamp"
+                                    onchange="updateStatus(@item.Id,this.value,this)">
+                                <option value="Đang xử lý" selected="@(item.Status == "Đang xử lý")">ĐANG XỬ LÝ</option>
+                                <option value="Đã gửi" selected="@(item.Status == "Đã gửi")">ĐÃ GỬI</option>
+                                <option value="Đã giao" selected="@(item.Status == "Đã giao")">ĐÃ GIAO</option>
+                                <option value="Đã hủy" selected="@(item.Status == "Đã hủy")">ĐÃ HỦY</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="dashed-divider thin"></div>
+                }
+            }
+        </div>
+
+        <!-- Footer -->
+        <div class="receipt-footer">
+            <a asp-action="ExportExcel" class="btn-export">
+                <i class="fas fa-file-excel"></i> Xuất Excel
+            </a>
+            <div class="barcode">
+                @for (int i = 0; i < 40; i++)
+                {
+                    <span style="width:@(((i * 7) % 4) + 1)px"></span>
+                }
+            </div>
+            <p class="thanks">*** Cảm ơn bạn đã sử dụng hệ thống ***</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --color-paper: #faf6ef;
+        --color-paper-edge: #f1ebe0;
+        --color-ink: #2b2b2b;
+        --color-muted: #8c8275;
+        --color-line: #d8d0c2;
+        --color-red: #c0392b;
+        --color-green: #2f7d4f;
+        --color-blue: #2e5c8a;
+        --color-amber: #b8860b;
+        --font-display: "Archivo Black", sans-serif;
+        --font-mono: "Space Mono", monospace;
+    }
+
+    body {
+        background: #ece6da;
+        font-family: var(--font-mono);
+        color: var(--color-ink);
+    }
+
+    .receipt-page {
+        display: flex;
+        justify-content: center;
+        padding: 36px 16px 64px;
+    }
+
+    .receipt {
+        background: var(--color-paper);
+        width: 100%;
+        max-width: 640px;
+        padding: 32px 28px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.06);
+        position: relative;
+        animation: slideIn .45s ease both;
+    }
+
+        /* perforated edge effect */
+        .receipt::before,
+        .receipt::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 14px;
+            background-image: radial-gradient(circle at 10px 0, transparent 7px, var(--color-paper) 7.5px);
+            background-size: 20px 14px;
+            background-repeat: repeat-x;
+        }
+
+        .receipt::before {
+            top: -1px;
+            transform: rotate(180deg);
+        }
+
+        .receipt::after {
+            bottom: -1px;
+        }
+
+    /* ---------- Header ---------- */
+    .receipt-header {
+        text-align: center;
+        padding-bottom: 6px;
+    }
+
+    .store-icon {
+        font-size: 26px;
+        color: var(--color-ink);
+        margin-bottom: 8px;
+    }
+
+    .store-name {
+        font-family: var(--font-display);
+        font-size: 24px;
+        letter-spacing: 0.06em;
+        margin: 0 0 6px;
+    }
+
+    .store-sub {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--color-muted);
+        letter-spacing: 0.04em;
+    }
+
+    .store-date {
+        margin: 6px 0 0;
+        font-size: 11.5px;
+        color: var(--color-muted);
+    }
+
+    /* ---------- Dividers ---------- */
+    .dashed-divider {
+        border-top: 2px dashed var(--color-line);
+        margin: 18px 0;
+    }
+
+        .dashed-divider.thin {
+            border-top-width: 1px;
+            margin: 10px 0;
+            opacity: .8;
+        }
+
+    /* ---------- Sections ---------- */
+    .receipt-section {
+        margin: 18px 0;
+    }
+
+    .section-title {
+        font-family: var(--font-display);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--color-ink);
+    }
+
+        .section-title i {
+            color: var(--color-muted);
+            font-size: 13px;
+        }
+
+    /* ---------- Line items ---------- */
+    .line-item {
+        display: flex;
+        align-items: baseline;
+        font-size: 13.5px;
+        margin-bottom: 6px;
+        gap: 6px;
+    }
+
+    .leader {
+        flex: 1;
+        border-bottom: 1px dotted var(--color-line);
+        margin: 0 6px;
+        transform: translateY(-3px);
+    }
+
+    .line-item .value {
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .total-line {
+        font-family: var(--font-display);
+        font-size: 16px;
+        letter-spacing: 0.03em;
+        margin-top: 4px;
+    }
+
+        .total-line .value {
+            color: var(--color-red);
+        }
+
+    /* ---------- Chart ---------- */
+    .chart-wrap {
+        background: #ffffff;
+        border: 1px solid var(--color-line);
+        border-radius: 4px;
+        padding: 14px 10px 6px;
+    }
+
+    /* ---------- Order rows ---------- */
+    .order-row {
+        padding: 8px 0;
+        animation: fadeIn .4s ease both;
+    }
+
+    .order-row-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .order-no {
+        font-weight: 700;
+        letter-spacing: 0.04em;
+    }
+
+    .order-date {
+        color: var(--color-muted);
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .order-row-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .order-customer {
+        font-size: 13.5px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 700;
+    }
+
+        .order-customer i {
+            color: var(--color-muted);
+            font-weight: 400;
+        }
+
+    /* ---------- Status stamp (select) ---------- */
+    .status-stamp {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 11.5px;
+        letter-spacing: 0.08em;
+        padding: 6px 12px;
+        border-radius: 3px;
+        border: 2px dashed currentColor;
+        background: transparent;
+        cursor: pointer;
+        transform: rotate(-2deg);
+        appearance: none;
+        text-align: center;
+        text-align-last: center;
+        min-width: 130px;
+        transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+        .status-stamp:hover {
+            transform: rotate(-2deg) scale(1.03);
+        }
+
+        .status-stamp:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+        }
+
+        .status-stamp option {
+            color: var(--color-ink);
+            font-weight: 700;
+            background: #fff;
+        }
+
+        .status-stamp.status-amber {
+            color: var(--color-amber);
+        }
+
+        .status-stamp.status-blue {
+            color: var(--color-blue);
+        }
+
+        .status-stamp.status-green {
+            color: var(--color-green);
+        }
+
+        .status-stamp.status-red {
+            color: var(--color-red);
+        }
+
+    /* ---------- Empty state ---------- */
+    .empty-state {
+        text-align: center;
+        padding: 36px 0;
+        color: var(--color-muted);
+    }
+
+        .empty-state i {
+            font-size: 28px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .empty-state p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+    /* ---------- Footer ---------- */
+    .receipt-footer {
+        margin-top: 22px;
+        text-align: center;
+    }
+
+    .btn-export {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--color-ink);
+        color: var(--color-paper);
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        padding: 10px 22px;
+        border-radius: 3px;
+        text-decoration: none;
+        transition: transform .12s ease;
+    }
+
+        .btn-export:hover {
+            transform: translateY(-1px);
+            color: var(--color-paper);
+        }
+
+    .barcode {
+        display: flex;
+        justify-content: center;
+        gap: 2px;
+        margin: 18px 0 10px;
+        height: 32px;
+        align-items: stretch;
+    }
+
+        .barcode span {
+            background: var(--color-ink);
+            display: block;
+        }
+
+    .thanks {
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: var(--color-muted);
+        margin: 0;
+    }
+
+    /* ---------- Animations ---------- */
+    @@keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .receipt, .order-row {
+            animation: none;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .receipt {
+            padding: 24px 16px;
+        }
+
+        .order-row-bottom {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .status-stamp {
+            transform: rotate(0deg);
+            width: 100%;
+        }
+
+            .status-stamp:hover {
+                transform: scale(1.02);
+            }
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    const chartData = @Html.Raw(Json.Serialize(ViewBag.ChartData));
+
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: chartData.map(x => x.date),
+            datasets: [{
+                label: 'Doanh thu (VNĐ)',
+                data: chartData.map(x => x.total),
+                borderColor: '#c0392b',
+                backgroundColor: 'rgba(192, 57, 43, 0.08)',
+                fill: true,
+                tension: 0.3,
+                borderWidth: 2,
+                pointRadius: 3,
+                pointBackgroundColor: '#2b2b2b',
+                pointBorderColor: '#2b2b2b'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    labels: { font: { family: 'Space Mono', size: 11 }, color: '#2b2b2b' }
+                },
+                tooltip: {
+                    backgroundColor: '#2b2b2b',
+                    titleFont: { family: 'Space Mono', size: 11 },
+                    bodyFont: { family: 'Space Mono', size: 11 }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { family: 'Space Mono', size: 10 }, color: '#8c8275' }
+                },
+                y: {
+                    grid: { color: '#eee5d8' },
+                    ticks: {
+                        font: { family: 'Space Mono', size: 10 },
+                        color: '#8c8275',
+                        callback: value => value.toLocaleString('vi-VN')
+                    }
+                }
+            }
+        }
+    });
+
+    // map Vietnamese status text to a stamp color class
+    const statusColorMap = {
+        'Đang xử lý': 'status-amber',
+        'Đã gửi': 'status-blue',
+        'Đã giao': 'status-green',
+        'Đã hủy': 'status-red'
+    };
+
+    // apply initial colors on load
+    document.querySelectorAll('.status-stamp').forEach(sel => {
+        Object.values(statusColorMap).forEach(c => sel.classList.remove(c));
+        sel.classList.add(statusColorMap[sel.value]);
+    });
+
+    function updateStatus(id, status, selectEl) {
+        fetch(`/Admin/Orders/UpdateStatus?id=${id}&status=${encodeURIComponent(status)}`, {
+            method: 'POST'
+        })
+            .then(response => {
+                if (response.ok) {
+                    Object.values(statusColorMap).forEach(c => selectEl.classList.remove(c));
+                    selectEl.classList.add(statusColorMap[status]);
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Cập nhật thành công',
+                        timer: 1200,
+                        showConfirmButton: false
+                    }).then(() => {
+                        location.reload();
+                    });
+                }
+            });
+    }
+</script>

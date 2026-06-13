@@ -1,98 +1,358 @@
 ﻿@model IEnumerable<WebsiteBanHang.Models.Product>
 
-<div class="amazon-feed-container">
-    <aside class="amazon-sidebar">
-        <div class="category-sidebar">
-            <h6 class="fw-bold text-uppercase mb-3">Danh mục sản phẩm</h6>
-            <ul class="list-unstyled">
+<style>
+    /* Tổng thể bố cục trang sản phẩm */
+    .amazon-feed-container {
+        display: flex;
+        gap: 24px;
+        margin-top: 10px;
+    }
 
-                <li class="mb-2">
-                    <a asp-action="Index" asp-controller="Product" asp-route-searchString="" asp-route-categoryId=""
-                       class="text-decoration-none @(ViewBag.CurrentCategoryId == null ? "text-danger fw-bold" : "text-dark")">
-                        • Tất cả gia dụng
-                    </a>
-                </li>
+    /* Tối ưu Sidebar bên trái */
+    .amazon-sidebar {
+        width: 260px;
+        flex-shrink: 0;
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        height: fit-content;
+    }
 
-                @if (ViewBag.CategoriesList != null)
-                {
-                    // Duyệt qua danh sách danh mục gốc trong ViewBag để đảm bảo không bao giờ bị mất hoặc thay đổi khi tìm kiếm
-                    foreach (var cat in ViewBag.CategoriesList)
-                    {
-                        bool isCurrentCat = (ViewBag.CurrentCategoryId == cat.Id);
-                        <li class="mb-2 ms-2">
-                            <a asp-action="Index"
-                               asp-controller="Product"
-                               asp-route-categoryId="@cat.Id"
-                               class="text-decoration-none @(isCurrentCat ? "text-danger fw-bold" : "text-muted")">
-                                • @cat.Name
-                            </a>
-                        </li>
-                    }
-                }
-            </ul>
-        </div>
+    .category-sidebar h6 {
+        color: #333;
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid #fdeee2;
+        padding-bottom: 8px;
+    }
 
-        <div class="sidebar-section">
-            <h3 class="sidebar-title">Ưu Đãi & Dịch Vụ</h3>
-            <label class="sidebar-checkbox-label">
-                <input type="checkbox" checked disabled>
-                <span>✓ Giao hàng miễn phí</span>
-            </label>
-        </div>
-    </aside>
+    .category-sidebar .nav-link-cat {
+        display: block;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+    }
 
-    <main class="amazon-main-content">
-        <div class="feed-header-bar">
-            <h2 class="feed-title">Sản phẩm nổi bật</h2>
-            <span class="products-count" id="products-count">Hiển thị @Model.Count() sản phẩm</span>
-        </div>
+        .category-sidebar .nav-link-cat:hover {
+            background-color: #fdeee2;
+            color: #ee4d2d !important;
+            text-shadow: 0 0 0.5px #ee4d2d;
+        }
 
-        <div class="amazon-products-grid">
-            @foreach (var product in Model)
-            {
-                <div class="amazon-product-card" data-cat-name="@(product.Category?.Name ?? "Uncategorized")">
-                    <div class="product-image-wrapper">
-                        <img src="@product.ImageUrl" alt="@product.Name" />
-                        @if (product.Category != null)
-                        {
-                            <span class="product-badge">@product.Category.Name</span>
-                        }
-                    </div>
+    /* Khối nội dung sản phẩm bên phải */
+    .amazon-main-content {
+        flex-grow: 1;
+    }
 
-                    <div class="product-details-wrapper">
-                        <h3 class="product-title-link">
-                            <a asp-action="Details" asp-route-id="@product.Id">@product.Name</a>
-                        </h3>
+    .feed-header-bar {
+        background: #ffffff;
+        padding: 16px 20px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
 
-                        <p class="product-description-text">@product.Description</p>
+    .feed-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #222;
+        margin: 0;
+    }
 
-                        <div class="product-price-block">
-                            <span class="price-whole">@string.Format("{0:N0}", product.Price)</span><span class="price-symbol">đ</span>
-                        </div>
+    .products-count {
+        font-size: 0.9rem;
+        color: #666;
+        background: #f0f2f5;
+        padding: 4px 12px;
+        border-radius: 20px;
+    }
 
-                        <span class="delivery-status">Giao hàng miễn phí</span>
-                    </div>
+    /* Grid sản phẩm thương mại điện tử */
+    .amazon-products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
 
-                    <div class="product-buttons-actions">
-                        <a class="amz-btn amz-btn-primary" asp-action="Details" asp-route-id="@product.Id">Xem chi tiết</a>
-                        <div class="amz-btn-group-secondary">
-                            <a class="amz-btn amz-btn-secondary" asp-action="Edit" asp-route-id="@product.Id">Sửa</a>
-                            <a class="amz-btn amz-btn-danger" asp-action="Delete" asp-route-id="@product.Id">Xóa</a>
-                        </div>
-                    </div>
-                </div>
+    .amazon-product-card {
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        position: relative;
+        border: 1px solid #f0f0f0;
+    }
+
+        .amazon-product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-color: #fcd8bd;
+        }
+
+    /* Hình ảnh sản phẩm và Badge danh mục */
+    .product-image-wrapper {
+        position: relative;
+        width: 100%;
+        padding-top: 100%; /* Giữ khung ảnh luôn vuông tỉ lệ 1:1 */
+        background: #fafafa;
+    }
+
+        .product-image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+    .amazon-product-card:hover .product-image-wrapper img {
+        transform: scale(1.04);
+    }
+
+    .product-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(238, 77, 45, 0.9);
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 4px;
+        z-index: 1;
+    }
+
+    /* Chi tiết thông tin sản phẩm */
+    .product-details-wrapper {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .product-title-link {
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.4;
+        margin-bottom: 6px;
+        height: 40px; /* Giới hạn chiều cao tiêu đề tránh lệch dòng */
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+        .product-title-link a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+            .product-title-link a:hover {
+                color: #ee4d2d;
             }
-        </div>
-    </main>
+
+    .product-description-text {
+        font-size: 0.8rem;
+        color: #777;
+        margin-bottom: 12px;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* Khối hiển thị Giá tiền */
+    .product-price-block {
+        margin-top: auto;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: baseline;
+    }
+
+    .price-whole {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #ee4d2d;
+    }
+
+    .price-symbol {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #ee4d2d;
+        margin-left: 1px;
+    }
+
+    .delivery-status {
+        font-size: 0.75rem;
+        color: #26a69a;
+        background: #e8f5e9;
+        padding: 2px 6px;
+        border-radius: 4px;
+        width: fit-content;
+        font-weight: 500;
+    }
+
+    /* Cụm nút thao tác dành riêng cho khách hàng */
+    .product-buttons-actions {
+        padding: 0 14px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn-user-action {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 8px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        text-align: center;
+        border: none;
+        width: 100%;
+    }
+
+    .btn-view-detail {
+        background-color: #ffff;
+        color: #ee4d2d;
+        border: 1px solid #ee4d2d;
+    }
+
+        .btn-view-detail:hover {
+            background-color: #fdeee2;
+            color: #ee4d2d;
+        }
+
+    .btn-add-to-cart {
+        background: linear-gradient(45deg, #ee4d2d, #ff7337);
+        color: #ffffff;
+    }
+
+        .btn-add-to-cart:hover {
+            background: linear-gradient(45deg, #d43c1f, #ee4d2d);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(238, 77, 45, 0.2);
+        }
+</style>
+
+<div class="container-fluid px-lg-5">
+    <div class="amazon-feed-container">
+
+        <aside class="amazon-sidebar">
+            <div class="category-sidebar">
+                <h6 class="fw-bold text-uppercase mb-3"><i class="bi bi-grid-fill me-2 text-danger"></i>Danh mục</h6>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-1">
+                        <a asp-action="Index" asp-controller="Product" asp-route-searchString="" asp-route-categoryId=""
+                           class="nav-link-cat text-decoration-none @(ViewBag.CurrentCategoryId == null ? "bg-danger text-white fw-bold" : "text-dark")">
+                            <i class="bi bi-collection-fill me-2"></i>Tất cả sản phẩm
+                        </a>
+                    </li>
+
+                    @if (ViewBag.CategoriesList != null)
+                    {
+                        foreach (var cat in ViewBag.CategoriesList)
+                        {
+                            bool isCurrentCat = (ViewBag.CurrentCategoryId == cat.Id);
+                            <li class="mb-1">
+                                <a asp-action="Index"
+                                   asp-controller="Product"
+                                   asp-route-categoryId="@cat.Id"
+                                   class="nav-link-cat text-decoration-none @(isCurrentCat ? "bg-danger text-white fw-bold" : "text-secondary")">
+                                    <i class="bi bi-chevron-right me-1 small"></i> @cat.Name
+                                </a>
+                            </li>
+                        }
+                    }
+                </ul>
+            </div>
+
+            <hr class="text-muted my-3">
+
+            <div class="sidebar-section">
+                <h6 class="fw-bold text-uppercase mb-2" style="font-size: 0.85rem; color:#666;">Dịch vụ ưu đãi</h6>
+                <label class="d-flex align-items-center gap-2 small text-success fw-semibold mt-2">
+                    <i class="bi bi-patch-check-fill fs-5"></i>
+                    <span>Miễn phí vận chuyển</span>
+                </label>
+            </div>
+        </aside>
+
+        <main class="amazon-main-content">
+            <div class="feed-header-bar">
+                <h2 class="feed-title"><i class="bi bi-fire text-danger me-2"></i>Sản phẩm nổi bật</h2>
+                <span class="products-count" id="products-count">Tìm thấy <strong>@Model.Count()</strong> sản phẩm</span>
+            </div>
+
+            <div class="amazon-products-grid">
+                @foreach (var product in Model)
+                {
+                    <div class="amazon-product-card" data-cat-name="@(product.Category?.Name ?? "Uncategorized")">
+
+                        <div class="product-image-wrapper">
+                            <img src="@product.ImageUrl" alt="@product.Name" loading="lazy" />
+                            @if (product.Category != null)
+                            {
+                                <span class="product-badge">@product.Category.Name</span>
+                            }
+                        </div>
+
+                        <div class="product-details-wrapper">
+                            <h3 class="product-title-link">
+                                <a asp-action="Details" asp-route-id="@product.Id">@product.Name</a>
+                            </h3>
+
+                            <p class="product-description-text">@product.Description</p>
+
+                            <div class="product-price-block">
+                                <span class="price-whole">@string.Format("{0:N0}", product.Price)</span>
+                                <span class="price-symbol">đ</span>
+                            </div>
+
+                            <span class="delivery-status"><i class="bi bi-truck me-1"></i>Freeship</span>
+                        </div>
+
+                        <div class="product-buttons-actions">
+                            <a class="btn-user-action btn-view-detail" asp-action="Details" asp-route-id="@product.Id">
+                                <i class="bi bi-eye"></i> Xem chi tiết
+                            </a>
+
+                            <form asp-controller="Cart" asp-action="AddToCart" method="post" style="width: 100%;">
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <button type="submit" class="btn-user-action btn-add-to-cart">
+                                    <i class="bi bi-cart-plus"></i> Thêm giỏ hàng
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        </main>
+    </div>
 </div>
 
 @section Scripts {
     <script>
+        // Đoạn script xử lý lọc bằng Client-side mượt mà nếu cần dùng
         document.querySelectorAll('.filter-item').forEach(item => {
             item.addEventListener('click', function (e) {
                 e.preventDefault();
 
-                // Đổi trạng thái active cho menu chữ
                 document.querySelectorAll('.filter-item').forEach(el => el.classList.remove('active'));
                 this.classList.add('active');
 
@@ -100,7 +360,6 @@
                 const cards = document.querySelectorAll('.amazon-product-card');
                 let visibleCount = 0;
 
-                // Duyệt qua từng card sản phẩm để ẩn hoặc hiện
                 cards.forEach(card => {
                     const productCat = card.getAttribute('data-cat-name');
                     if (selectedCat === 'all' || productCat === selectedCat) {
@@ -111,8 +370,7 @@
                     }
                 });
 
-                // Cập nhật lại số lượng thông báo trên màn hình
-                document.getElementById('products-count').innerText = `Hiển thị ${visibleCount} sản phẩm`;
+                document.getElementById('products-count').innerHTML = `Tìm thấy <strong>${visibleCount}</strong> sản phẩm`;
             });
         });
     </script>

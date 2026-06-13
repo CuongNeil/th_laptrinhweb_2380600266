@@ -6,8 +6,7 @@ using WebsiteBanHang.Repositories;
 
 namespace ProjectName.Controllers
 {
-    [Area("Admin")]
-    [Authorize(Roles = SD.Role_Admin)]
+    [Authorize]
     public class ProductController : Controller
     {
         private readonly IProductRepository _productRepository;

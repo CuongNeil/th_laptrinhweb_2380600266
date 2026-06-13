@@ -1,10 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text;
+using System.Globalization;
 using WebsiteBanHang.Models;
 
 namespace WebsiteBanHang.Areas.Admin.Controllers
@@ -14,144 +11,71 @@ namespace WebsiteBanHang.Areas.Admin.Controllers
     {
         private readonly WebBHDbContext _context;
 
-        public OrdersController(WebBHDbContext context)
+        public OrdersController(WebBHDbContext context) => _context = context;
+
+        // Dashboard quản lý đơn hàng với bộ lọc
+        public async Task<IActionResult> Index(string status, string search)
         {
-            _context = context;
+            var orders = _context.Orders.AsQueryable();
+
+            // 1. Dữ liệu cho các thẻ KPI
+            ViewBag.TotalRevenue = _context.Orders.Sum(o => o.TotalAmount);
+            ViewBag.TotalOrders = _context.Orders.Count();
+
+            // 2. Dữ liệu cho biểu đồ (7 ngày qua)
+            var last7Days = Enumerable.Range(0, 7).Select(i => DateTime.Now.Date.AddDays(-i)).Reverse();
+            var chartData = last7Days.Select(d => new {
+                Date = d.ToString("dd/MM"),
+                Total = _context.Orders.Where(o => o.OrderDate.Date == d).Sum(o => o.TotalAmount)
+            }).ToList();
+            ViewBag.ChartData = chartData;
+
+            // 3. Dữ liệu cho bảng đơn hàng
+            if (!string.IsNullOrEmpty(status)) orders = orders.Where(o => o.Status == status);
+            if (!string.IsNullOrEmpty(search)) orders = orders.Where(o => o.FullName.Contains(search));
+
+            return View(await orders.OrderByDescending(o => o.OrderDate).ToListAsync());
         }
 
-        // GET: Admin/Orders
-        public async Task<IActionResult> Index()
-        {
-            return View(await _context.Orders.ToListAsync());
-        }
-
-        // GET: Admin/Orders/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var order = await _context.Orders
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (order == null)
-            {
-                return NotFound();
-            }
-
-            return View(order);
-        }
-
-        // GET: Admin/Orders/Create
-        public IActionResult Create()
-        {
-            return View();
-        }
-
-        // POST: Admin/Orders/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // Cập nhật trạng thái bằng Ajax
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,CustomerEmail,FullName,PhoneNumber,Address,Note,PaymentMethod,TotalAmount,OrderDate,Status")] Order order)
-        {
-            if (ModelState.IsValid)
-            {
-                _context.Add(order);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            return View(order);
-        }
-
-        // GET: Admin/Orders/Edit/5
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var order = await _context.Orders.FindAsync(id);
-            if (order == null)
-            {
-                return NotFound();
-            }
-            return View(order);
-        }
-
-        // POST: Admin/Orders/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,CustomerEmail,FullName,PhoneNumber,Address,Note,PaymentMethod,TotalAmount,OrderDate,Status")] Order order)
-        {
-            if (id != order.Id)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(order);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!OrderExists(order.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            return View(order);
-        }
-
-        // GET: Admin/Orders/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var order = await _context.Orders
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (order == null)
-            {
-                return NotFound();
-            }
-
-            return View(order);
-        }
-
-        // POST: Admin/Orders/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> UpdateStatus(int id, string status)
         {
             var order = await _context.Orders.FindAsync(id);
-            if (order != null)
-            {
-                _context.Orders.Remove(order);
-            }
-
+            if (order == null) return NotFound();
+            order.Status = status;
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return Ok();
         }
 
-        private bool OrderExists(int id)
+        // Xuất file CSV (Đơn giản và hiệu quả)
+        public async Task<IActionResult> ExportExcel()
         {
-            return _context.Orders.Any(e => e.Id == id);
+            var orders = await _context.Orders.ToListAsync();
+            var sb = new StringBuilder();
+            sb.AppendLine("ID,Khach Hang,SDT,Tong Tien,Ngay Dat,Trang Thai");
+            foreach (var o in orders)
+                sb.AppendLine($"{o.Id},{o.FullName},{o.PhoneNumber},{o.TotalAmount},{o.OrderDate:dd/MM/yyyy},{o.Status}");
+
+            return File(Encoding.UTF8.GetBytes(sb.ToString()), "text/csv", "DonHang.csv");
+        }
+
+        // Dashboard Doanh thu
+        public async Task<IActionResult> Dashboard()
+        {
+            var orders = await _context.Orders.ToListAsync();
+            ViewBag.TotalRevenue = orders.Sum(o => o.TotalAmount);
+            ViewBag.TotalOrders = orders.Count;
+            ViewBag.AvgOrder = orders.Count > 0 ? orders.Average(o => o.TotalAmount) : 0;
+
+            // Lấy dữ liệu biểu đồ 7 ngày gần nhất
+            var last7Days = Enumerable.Range(0, 7).Select(i => DateTime.Now.Date.AddDays(-i)).Reverse();
+            var chartData = last7Days.Select(d => new {
+                Date = d.ToString("dd/MM"),
+                Total = orders.Where(o => o.OrderDate.Date == d).Sum(o => o.TotalAmount)
+            }).ToList();
+
+            return View(chartData);
         }
     }
 }

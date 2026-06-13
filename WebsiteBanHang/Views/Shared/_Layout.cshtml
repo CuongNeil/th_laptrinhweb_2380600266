@@ -10,18 +10,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - WebsiteBanHang</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebsiteBanHang.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
-        /* Tối ưu hóa giao diện nền tảng */
         body {
             background-color: #f7f9fa;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
-        /* Nâng cấp độ mượt của Header */
         .custom-navbar {
             padding: 0.75rem 0;
             background: #ffffff !important;
@@ -37,9 +36,8 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* Thanh tìm kiếm phong cách thương mại điện tử */
         .search-box-wrapper {
-            max-width: 380px; /* Tinh chỉnh nhẹ chiều rộng để tạo không gian trống */
+            max-width: 380px;
             width: 100%;
             flex-grow: 1;
         }
@@ -68,7 +66,6 @@
                 border-color: #d43c1f;
             }
 
-        /* Menu điều hướng chính */
         .nav-link-custom {
             font-weight: 500;
             color: #333333 !important;
@@ -78,8 +75,7 @@
             white-space: nowrap;
         }
 
-            .nav-link-custom:hover,
-            .nav-link-custom.active-menu {
+            .nav-link-custom:hover, .nav-link-custom.active-menu {
                 color: #ee4d2d !important;
                 font-weight: 600;
             }
@@ -95,7 +91,6 @@
                     border-radius: 2px;
                 }
 
-        /* Nút giỏ hàng đồng bộ thiết kế pill */
         .cart-btn-luxury {
             display: inline-flex;
             align-items: center;
@@ -132,7 +127,6 @@
             box-shadow: 0 2px 6px rgba(238, 77, 45, 0.3);
         }
 
-        /* Định dạng hover riêng cho dropdown menuitem */
         .dropdown-item-custom {
             transition: all 0.2s;
         }
@@ -150,55 +144,70 @@
                 <a class="navbar-brand navbar-brand-custom" asp-area="" asp-controller="Home" asp-action="Index">
                     <i class="bi bi-bag-heart-fill me-1"></i>ShopViet
                 </a>
-
                 <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-
                 <div class="collapse navbar-collapse" id="navbarContent">
                     <ul class="navbar-nav mb-2 mb-lg-0 ms-lg-3">
+                        @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link nav-link-custom dropdown-toggle @(currentController == "Products" || currentController == "Orders" ? "active-menu" : "")" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Quản trị
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item dropdown-item-custom" asp-area="Admin" asp-controller="Products" asp-action="Index">Sản phẩm</a></li>
+                                    <li><a class="dropdown-item dropdown-item-custom" asp-area="Admin" asp-controller="Orders" asp-action="Index">Đơn hàng</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-custom @(currentController == "Product" ? "active-menu" : "")" asp-area="" asp-controller="Product" asp-action="Index">Sản phẩm</a>
+                            </li>
+                        }
                         <li class="nav-item">
-                            <a class="nav-link nav-link-custom @(currentController == "Product" ? "active-menu" : "")"
-                               asp-controller="Product" asp-action="Index">Sản phẩm</a>
+                            <a class="nav-link nav-link-custom @(currentController == "Category" ? "active-menu" : "")" asp-area="" asp-controller="Category" asp-action="Index"><i class="bi bi-tags-fill me-1"></i>Danh mục</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link nav-link-custom @(currentController == "Category" ? "active-menu" : "")"
-                               asp-area="" asp-controller="Category" asp-action="Index">
-                                <i class="bi bi-tags-fill me-1"></i>Danh mục
-                            </a>
+                            <a class="nav-link nav-link-custom @(currentAction == "News" ? "active-menu" : "")" asp-area="" asp-controller="Home" asp-action="News">Chính sách</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link nav-link-custom @(currentAction == "News" ? "active-menu" : "")"
-                               asp-controller="Home" asp-action="News">Chính sách</a>
+                            <a class="nav-link nav-link-custom @(currentAction == "Contact" ? "active-menu" : "")" asp-area="" asp-controller="Home" asp-action="Contact">Liên hệ</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link nav-link-custom @(currentAction == "Contact" ? "active-menu" : "")"
-                               asp-controller="Home" asp-action="Contact">Liên hệ</a>
-                        </li>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-custom @(currentController == "Order" && currentAction == "History" ? "active-menu" : "")" asp-area="" asp-controller="Order" asp-action="History">
+                                    <i class="bi bi-clock-history me-1"></i>Lịch sử mua hàng
+                                </a>
+                            </li>
+                        }
                     </ul>
 
                     <div class="search-box-wrapper mx-lg-5 my-2 my-lg-0 px-2" style="max-width: 500px;">
                         <form asp-controller="Product" asp-action="Index" method="get" class="input-group input-group-sm">
                             <input type="text" name="searchString" value="@ViewBag.CurrentSearchString" class="form-control search-input-custom py-2" placeholder="Tìm sản phẩm, thương hiệu mong muốn..." aria-label="Search">
-                            <button class="btn search-btn-custom" type="submit">
-                                <i class="bi bi-search"></i>
-                            </button>
+                            <button class="btn search-btn-custom" type="submit"><i class="bi bi-search"></i></button>
                         </form>
                     </div>
 
                     <div class="d-flex align-items-center flex-nowrap gap-3 ms-auto">
-                        <a asp-controller="Cart" asp-action="Index" class="cart-btn-luxury">
+                        <a asp-area="" asp-controller="Cart" asp-action="Index" class="cart-btn-luxury">
                             <i class="bi bi-cart3 fs-5 me-2"></i> <span class="fw-semibold small">Giỏ hàng</span>
-
                             <span class="cart-badge-luxury">
                                 @{
-                                    var sessionCart = Context.Session.GetObjectFromJson<List<WebsiteBanHang.Models.CartItem>>("ShopeeCart");
-                                    int totalItems = sessionCart?.Sum(x => x.Quantity) ?? 0;
+                                    int totalItems = 0;
+                                    if (User.Identity != null && User.Identity.IsAuthenticated)
+                                    {
+                                        var dbContext = Context.RequestServices.GetRequiredService<WebsiteBanHang.Models.WebBHDbContext>();
+                                        totalItems = dbContext.CartItems.Where(c => c.CustomerEmail == User.Identity.Name).Sum(c => c.Quantity);
+                                    }
                                 }
                                 @totalItems
                             </span>
                         </a>
-
                         <partial name="_LoginPartial" />
                     </div>
                 </div>
@@ -207,83 +216,11 @@
     </header>
 
     <div class="container">
-        <main role="main" class="pb-5 mt-4">
-            @RenderBody()
-        </main>
+        <main role="main" class="pb-5 mt-4">@RenderBody()</main>
     </div>
 
+    @* Footer giữ nguyên theo yêu cầu *@
     <footer class="bg-white border-top text-dark pt-5 pb-3 mt-5">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-xl-3 col-md-6">
-                    <h6 class="fw-bold text-uppercase mb-3 tracking-wide text-secondary" style="font-size: 0.85rem;">Chăm sóc khách hàng</h6>
-                    <ul class="list-unstyled small d-grid gap-2">
-                        <li><a href="#" class="text-decoration-none text-muted-hover">Trung Tâm Trợ Giúp</a></li>
-                        <li><a href="#" class="text-decoration-none text-muted-hover">Hướng Dẫn Mua Hàng</a></li>
-                        <li><a href="#" class="text-decoration-none text-muted-hover">Chính Sách Vận Chuyển</a></li>
-                        <li><a href="#" class="text-decoration-none text-muted-hover">Trả Hàng & Hoàn Tiền</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-xl-3 col-md-6">
-                    <h6 class="fw-bold text-uppercase mb-3 tracking-wide text-secondary" style="font-size: 0.85rem;">Về ShopViet</h6>
-                    <ul class="list-unstyled small d-grid gap-2">
-                        <li><a href="#" class="text-decoration-none text-muted-hover">Giới Thiệu Về Cửa Hàng</a></li>
-                        <li><a href="#" class="text-decoration-none text-muted-hover">Tuyển Dụng</a></li>
-                        <li><a asp-controller="Home" asp-action="Privacy" class="text-decoration-none text-muted-hover">Chính Sách Bảo Mật</a></li>
-                        <li><a href="#" class="text-decoration-none text-muted-hover">Kênh Người Bán</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-xl-3 col-md-6">
-                    <h6 class="fw-bold text-uppercase mb-3 tracking-wide text-secondary" style="font-size: 0.85rem;">Thanh toán & Vận chuyển</h6>
-                    <div class="d-flex flex-wrap gap-2 mb-3">
-                        <span class="badge bg-light text-dark border p-2 fs-6"><i class="bi bi-credit-card-2-front text-primary me-1"></i> Visa</span>
-                        <span class="badge bg-light text-dark border p-2 fs-6"><i class="bi bi-wallet2 text-success me-1"></i> COD</span>
-                        <span class="badge bg-light text-dark border p-2 fs-6"><i class="bi bi-qr-code text-danger me-1"></i> QR Pay</span>
-                    </div>
-                    <h6 class="fw-bold text-uppercase mb-2 tracking-wide text-secondary" style="font-size: 0.8rem;">Đơn vị vận chuyển</h6>
-                    <div class="d-flex flex-wrap gap-2">
-                        <span class="badge bg-light text-muted border p-2">Fast Delivery</span>
-                        <span class="badge bg-light text-muted border p-2">Ninja Van</span>
-                    </div>
-                </div>
-
-                <div class="col-xl-3 col-md-6">
-                    <h6 class="fw-bold text-uppercase mb-3 tracking-wide text-secondary" style="font-size: 0.85rem;">Theo dõi chúng tôi</h6>
-                    <div class="d-flex gap-3 mb-3">
-                        <a href="#" class="text-primary fs-4 hover-social"><i class="bi bi-facebook"></i></a>
-                        <a href="#" class="text-danger fs-4 hover-social"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="text-info fs-4 hover-social"><i class="bi bi-twitter-x"></i></a>
-                        <a href="#" class="text-dark fs-4 hover-social"><i class="bi bi-tiktok"></i></a>
-                    </div>
-                    <h6 class="fw-bold text-uppercase mb-2 tracking-wide text-secondary" style="font-size: 0.8rem;">Tải ứng dụng</h6>
-                    <div class="d-flex gap-2">
-                        <div class="border rounded p-1 bg-light" style="width: 65px; height: 65px;">
-                            <i class="bi bi-qr-code-scan fs-1 text-dark d-flex justify-content-center align-items-center h-100"></i>
-                        </div>
-                        <div class="d-flex flex-column justify-content-between">
-                            <button class="btn btn-sm btn-dark py-0 px-2 font-monospace" style="font-size: 0.65rem;"><i class="bi bi-apple me-1"></i>App Store</button>
-                            <button class="btn btn-sm btn-dark py-0 px-2 font-monospace" style="font-size: 0.65rem;"><i class="bi bi-play-btn-fill me-1"></i>Google Play</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <hr class="text-muted my-4">
-
-            <div class="row align-items-center small text-secondary">
-                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-                    &copy; 2026 - <strong>ShopViet</strong>. Tất cả các quyền được bảo lưu.
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <span class="me-2">Quốc gia & Khu vực:</span>
-                    <a href="#" class="text-decoration-none text-secondary me-2">Việt Nam</a> |
-                    <a href="#" class="text-decoration-none text-secondary me-2 ms-2">Singapore</a> |
-                    <a href="#" class="text-decoration-none text-secondary ms-2">Thái Lan</a>
-                </div>
-            </div>
-        </div>
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

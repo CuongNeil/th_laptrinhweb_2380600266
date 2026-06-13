@@ -1,7 +1,7 @@
 ﻿@model WebsiteBanHang.Models.Product
 
 @{
-    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+    ViewData["Title"] = "Chỉnh sửa sản phẩm (Admin)";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
@@ -13,9 +13,10 @@
                     <h3 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Chỉnh sửa sản phẩm</h3>
                 </div>
                 <div class="card-body p-4">
-                    <form asp-action="Edit">
+                    <form asp-area="Admin" asp-controller="Products" asp-action="Edit" method="post" enctype="multipart/form-data">
                         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
                         <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="ImageUrl" />
 
                         <div class="form-floating mb-3">
                             <input asp-for="Name" class="form-control" placeholder="Tên sản phẩm" />
@@ -26,20 +27,33 @@
                         <div class="row">
                             <div class="col-md-6 form-floating mb-3">
                                 <input asp-for="Price" class="form-control" placeholder="Giá" />
-                                <label asp-for="Price"><i class="bi bi-currency-dollar me-1"></i>Giá bán</label>
+                                <label asp-for="Price" class="ms-2"><i class="bi bi-currency-dollar me-1"></i>Giá bán</label>
                                 <span asp-validation-for="Price" class="text-danger"></span>
                             </div>
                             <div class="col-md-6 form-floating mb-3">
                                 <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId"></select>
-                                <label asp-for="CategoryId"><i class="bi bi-grid me-1"></i>Danh mục</label>
+                                <label asp-for="CategoryId" class="ms-2"><i class="bi bi-grid me-1"></i>Danh mục</label>
                                 <span asp-validation-for="CategoryId" class="text-danger"></span>
                             </div>
                         </div>
 
-                        <div class="form-floating mb-3">
-                            <input asp-for="ImageUrl" class="form-control" placeholder="URL hình ảnh" />
-                            <label asp-for="ImageUrl"><i class="bi bi-image me-1"></i>URL hình ảnh</label>
-                            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                        <div class="mb-3 border rounded-3 p-3 bg-light">
+                            <label class="form-label fw-semibold text-secondary mb-2"><i class="bi bi-image me-1"></i>Hình ảnh sản phẩm</label>
+
+                            <div class="text-center mb-2 bg-white border rounded p-2" style="height: 140px; display: flex; align-items: center; justify-content: center;">
+                                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                {
+                                    <img src="@Model.ImageUrl" alt="Product Image" id="preview-image-control" style="max-height: 100%; max-width: 100%; object-fit: contain;" />
+                                }
+                                else
+                                {
+                                    <img src="" alt="Product Image" id="preview-image-control" style="display:none; max-height: 100%; max-width: 100%; object-fit: contain;" />
+                                    <small class="text-muted" id="no-img-placeholder">Chưa có ảnh hiển thị</small>
+                                }
+                            </div>
+
+                            <input type="file" name="ImageFile" id="ImageFile" class="form-control" accept="image/*" onchange="previewImage(this);" />
+                            <div class="form-text" style="font-size: 0.75rem;">Hỗ trợ các định dạng ảnh: .jpg, .png, .webp</div>
                         </div>
 
                         <div class="form-floating mb-4">
@@ -52,7 +66,7 @@
                             <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
                                 <i class="bi bi-check2-circle me-1"></i>Lưu thay đổi
                             </button>
-                            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill">
+                            <a asp-area="Admin" asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary rounded-pill text-center">
                                 <i class="bi bi-arrow-left me-1"></i>Quay lại danh sách
                             </a>
                         </div>
@@ -67,4 +81,25 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+        function previewImage(input) {
+            const preview = document.getElementById('preview-image-control');
+            const placeholder = document.getElementById('no-img-placeholder');
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    if (placeholder) {
+                        placeholder.style.display = 'none';
+                    }
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
 }
